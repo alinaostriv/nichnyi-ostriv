@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Нічний острів</title>
+<meta name="claude:search" content="Нічний острів — гра-тренажер психологічних технік: на ілюстрованому нічному острові з маяком одинадцять місць: міні-ігри на основі КПТ, ACT і DBT. Тут можна битися з внутрішнім критиком, ловити когнітивні викривлення як рибу, пускати нав’язливі думки паперовими човниками, складати прогноз емоційної погоди, проходити місії заземлення, обирати квести за цінностями грати у вікторину з основ КПТ і медичної англійської, доглядати за улюбленцем, проходити новелу на нічному поромі, збирати сузір’я маленьких перемог і грати в аркаду зі світлячками. За кожне пройдене місце запалюються ліхтарі.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700;800&family=Pangolin&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071a22;--deep:#0b2a33;--card:#10363f;--line:#1f4f59;--ink:#eaf4f1;--mute:#9dbcb9;--coral:#ff6b57;--light:#ffe9a8;--mint:#8fd3c8;--sea:#0c4653}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;font-weight:700;line-height:1.1;margin:0}
+p{margin:0 0 12px}
+a{color:var(--light)}
+button{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--mint)}
+.btn.pri{background:var(--coral);border-color:var(--coral);color:#22100c}
+.btn.pri:hover{background:#ff8572}
+.btn.gh{background:transparent}
+:focus-visible{outline:3px solid var(--light);outline-offset:2px}
+input,textarea{font:16px Manrope,system-ui,sans-serif;color:var(--ink);background:#08212a;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%}
+textarea{resize:vertical}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--coral);height:44px}
+.small{font-size:14px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px max(4vw,16px);background:#06141b}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand h1{font-size:20px;letter-spacing:.01em}
+.meter{display:flex;align-items:center;gap:10px;font-weight:700}
+.meter .bar{width:110px;height:10px;border-radius:9px;background:#163c45;overflow:hidden}
+.meter .bar span{display:block;height:100%;background:linear-gradient(90deg,#ffd27a,var(--light));width:0;transition:width .6s}
+.meter small{color:var(--mute);font-weight:600;font-size:14px}
+
+.map{position:relative;background:#0a2630}
+.map svg{display:block;width:100%;height:clamp(280px,58vw,76vh)}
+.spot{cursor:pointer}
+.spot .pill rect{fill:#06171d;stroke:var(--line);stroke-width:2;transition:fill .2s,stroke .2s}
+.spot .pill text{fill:var(--ink);font:700 22px Manrope,sans-serif}
+.spot:hover .pill rect,.spot:focus .pill rect{fill:var(--coral);stroke:var(--coral)}
+.spot:hover .pill text,.spot:focus .pill text{fill:#22100c}
+.spot:focus{outline:none}
+.lan .glow{fill:var(--light);opacity:0;transition:opacity .8s}
+.lan .bulb{fill:#36575a;transition:fill .8s}
+.lan.on .glow{opacity:.32}.lan.on .bulb{fill:var(--light)}
+.beamspin{animation:spin 9s linear infinite;transform-origin:0 0}
+.twk{animation:tw 3s ease-in-out infinite alternate}
+.eyes{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tw{to{opacity:.25}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.cap{position:absolute;left:max(4vw,16px);top:14px;max-width:min(430px,60%);pointer-events:none}
+.cap h2{font-size:clamp(22px,3.6vw,40px);text-shadow:0 2px 18px #06141b}
+.cap p{margin-top:8px;color:#cfe3df;font-size:15px;text-shadow:0 1px 10px #06141b}
+@media(max-width:640px){.cap{position:static;max-width:none;padding:18px 16px 4px;background:#06141b}.cap p{font-size:15px}}
+
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.quest{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--light);color:#1d1606;border-radius:20px;padding:16px 20px;margin-bottom:28px}
+.quest b{font-family:Unbounded,sans-serif;font-size:15px;display:block;margin-bottom:2px}
+.quest p{margin:0;flex:1 1 260px;font-weight:600}
+.quest .btn{background:#1d1606;color:var(--light);border-color:#1d1606}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.place{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;min-height:44px}
+.place:hover{border-color:var(--coral);transform:translateY(-2px)}
+.place{transition:transform .2s,border-color .2s}
+.place svg{width:56px;height:56px}
+.place h3{font-size:16px;margin-bottom:4px}
+.place p{margin:0;font-size:15px;color:#cfe3df}
+.place .tag{display:inline-block;margin-top:8px;font-size:13px;color:var(--light);font-weight:700}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h h2{font-size:clamp(22px,3vw,32px)}
+
+.chest{background:#0b2129;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.box{background:var(--deep);border:1px solid var(--line);border-radius:20px;padding:18px}
+.box h3{font-size:16px;margin-bottom:12px}
+.gfish{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.gfish:first-of-type{border-top:0}
+.gfish s{color:var(--mute);font-size:14px;display:block}
+.gfish span{font-weight:600}
+.wlog{display:flex;flex-wrap:wrap;gap:8px}
+.wlog div{display:grid;justify-items:center;width:72px;text-align:center;font-size:13px;color:#cfe3df}
+.wlog svg{width:40px;height:40px}
+.big{font-family:Unbounded,sans-serif;font-size:30px;color:var(--light)}
+footer{padding:22px max(4vw,16px) 36px;color:var(--mute);font-size:14px;background:#0b2129}
+
+.ov{position:fixed;inset:0;z-index:20;background:rgba(2,10,13,.78);display:grid;place-items:center;padding:16px}
+.ov[hidden]{display:none}
+.sheet{width:min(780px,100%);max-height:calc(100% - 8px);overflow:auto;background:var(--deep);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,30px);box-shadow:0 30px 80px #000a}
+.sh-top{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+.sh-top div{flex:1}
+.sh-top h2{font-size:clamp(20px,3vw,28px)}
+.sh-top small{color:var(--light);font-weight:700;font-size:14px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:22px;line-height:1}
+@media(max-width:600px){.ov{padding:0}.sheet{border-radius:0;height:100%;max-height:100%;border:0}}
+
+.arena{background:radial-gradient(ellipse at 50% 85%,#16383f,#071a22 70%);border-radius:20px;padding:16px;text-align:center}
+.boss{width:min(220px,55vw);margin:0 auto;transform:scale(var(--s,1));transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 90%}
+.boss.hit{animation:hit .4s}
+.boss.grow{animation:grow .4s}
+@keyframes hit{25%{translate:-10px 0}50%{translate:10px 0}75%{translate:-6px 0}}
+@keyframes grow{50%{filter:none;translate:0 -8px}}
+.hp{height:12px;border-radius:9px;background:#163c45;overflow:hidden;max-width:320px;margin:6px auto 4px}
+.hp span{display:block;height:100%;background:var(--coral);transition:width .5s}
+.say{margin:12px auto 0;max-width:520px;font:600 clamp(17px,2.4vw,21px)/1.4 Manrope,sans-serif;background:#04121700;border:0;color:#fff}
+.say:before{content:'«'}.say:after{content:'»'}
+.fb{border-radius:14px;padding:12px 14px;margin:14px 0 0;font-weight:600}
+.fb.good{background:#163f37;color:#c9f3e6}
+.fb.bad{background:#3d1f1b;color:#ffd3cb}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{text-align:left;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;min-height:44px}
+.opt:hover{border-color:var(--light)}
+
+.pond{position:relative;background:linear-gradient(#0d4c59,#06262e);border-radius:20px;padding:16px;display:flex;flex-wrap:wrap;gap:10px}
+.fishb{display:flex;align-items:center;gap:8px;text-align:left;border:0;cursor:pointer;background:#e9f4f1;color:#0b2129;border-radius:30px 60px 60px 30px;padding:10px 18px 10px 14px;font-weight:700;font-size:15px;animation:swim 4s ease-in-out infinite alternate;animation-delay:var(--d);min-height:44px}
+.fishb:hover,.fishb.sel{background:var(--light)}
+@keyframes swim{to{translate:8px -4px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.chip.sel{background:var(--light);color:#1d1606;border-color:var(--light)}
+.species{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.sp{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;text-align:left;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.sp.sel{border-color:var(--light);background:#2a3f2e}
+.sp b{display:block;font-size:15px}
+.sp small{display:block;color:var(--mute);font-size:13px;line-height:1.35}
+.sp em{font-style:normal;color:var(--light);font-size:13px;font-weight:700}
+.hint{background:#123a2f;border-radius:14px;padding:10px 14px;margin-bottom:12px;color:#c9f3e6;font-weight:600}
+.bars div{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;gap:10px;align-items:center;margin:8px 0;font-weight:600}
+.bars i{display:block;height:16px;border-radius:9px;background:var(--coral)}
+.bars .n i{background:var(--mint)}
+.gold{display:grid;place-items:center;padding:18px;background:linear-gradient(#0d4c59,#06262e);border-radius:20px;margin-bottom:14px}
+.gold svg{width:160px;animation:swim 2.4s ease-in-out infinite alternate}
+.gold p{margin:10px 0 0;text-align:center;font-weight:700;max-width:480px}
+
+.thc{background:#f4efe6;color:#1a1a1a;border-radius:18px;padding:22px;font-weight:700;font-size:19px;line-height:1.4;text-align:center;transition:all .4s}
+.thc.toon{font-family:Pangolin,cursive;font-size:24px;color:#d23d2c;animation:wob 1s ease-in-out infinite alternate}
+.thc.sing:before,.thc.sing:after{content:'♪ ';color:var(--coral)}
+.thc.small{font-size:13px;opacity:.75}
+@keyframes wob{from{rotate:-2deg;scale:1}to{rotate:2deg;scale:1.04}}
+.reps{display:flex;flex-wrap:wrap;gap:6px 10px;margin-top:12px;justify-content:center}
+.reps span{opacity:0;animation:pop .2s forwards;font-weight:700;color:var(--light)}
+@keyframes pop{to{opacity:1}}
+.why{background:#0f313a;border-left:0;border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px;color:#cfe3df}
+.sail{position:relative;height:170px;border-radius:20px;overflow:hidden;background:linear-gradient(#0a2a35 0 55%,#0c4653 55% 100%);margin-bottom:12px}
+.sail svg{position:absolute;left:8%;top:40px;width:150px;animation:away 7s ease-in forwards}
+@keyframes away{to{left:85%;top:62px;scale:.25;opacity:.2}}
+.sail .moon{position:absolute;right:30px;top:18px;width:36px;height:36px;border-radius:50%;background:#f6efd9}
+
+.wx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.wxb{display:grid;justify-items:center;gap:4px;padding:14px 10px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;text-align:center}
+.wxb svg{width:56px;height:56px}
+.wxb b{font-size:16px}.wxb small{color:var(--mute);font-size:13px}
+.wxb:hover{border-color:var(--light)}
+.fore{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;background:var(--light);color:#1d1606;border-radius:20px;padding:18px}
+.fore svg{width:96px;height:96px}
+.fore h3{font-size:20px;margin-bottom:6px}
+.fore p{margin:0;font-weight:600}
+@media(max-width:480px){.fore{grid-template-columns:1fr}}
+
+.lanes{display:flex;gap:10px;justify-content:center;margin:4px 0 16px}
+.lanes i{width:22px;height:30px;border-radius:8px 8px 4px 4px;background:#36575a}
+.lanes i.on{background:var(--light);box-shadow:0 0 18px var(--light)}
+.mis{background:var(--card);border-radius:20px;padding:20px;text-align:center}
+.mis p.t{font-size:clamp(18px,2.5vw,21px);font-weight:700;max-width:560px;margin:0 auto 16px}
+.tapb{width:120px;height:120px;border-radius:50%;border:0;background:var(--coral);color:#22100c;font:700 34px Unbounded,sans-serif;cursor:pointer}
+.tapb:active{scale:.94}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#36575a}
+.dots i.on{background:var(--light)}
+.clock{font:700 64px Unbounded,sans-serif;color:var(--light)}
+.sev{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:480px;margin:0 auto}
+.sev input{text-align:center;padding:12px 4px}
+.sev input.ok{border-color:var(--mint);background:#163f37}
+.sev input.no{border-color:var(--coral)}
+
+.vals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px}
+.vals .chip{border-radius:16px}
+.beam{background:linear-gradient(90deg,#3a3420,#10363f 70%);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.beam h3{font-size:16px;color:var(--light);margin-bottom:8px}
+.beam .opt{width:100%;margin-top:8px}
+
+.help li{margin-bottom:12px}
+.help b.num{font-family:Unbounded,sans-serif;color:var(--light);font-size:22px}
+.toast{position:fixed;left:50%;bottom:22px;translate:-50% 0;z-index:40;background:var(--light);color:#1d1606;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px #0008;opacity:0;pointer-events:none;transition:opacity .3s,translate .3s;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;translate:-50% -6px}
+
+.qhead{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-weight:700;margin-bottom:10px}
+.qhead .sc{font:700 24px Unbounded,sans-serif;color:var(--light);margin-left:auto}
+.combo{background:var(--coral);color:#22100c;border-radius:999px;padding:2px 12px;font-size:14px}
+.pearls{display:flex;gap:6px;margin-bottom:12px}
+.pearls i{flex:1;height:14px;border-radius:9px;background:#163c45}
+.pearls i.ok{background:#f4efe6;box-shadow:0 0 10px #f4efe680}.pearls i.no{background:#5a3530}.pearls i.cur{outline:2px solid var(--light)}
+.tbar{height:6px;border-radius:6px;background:#163c45;overflow:hidden;margin-bottom:14px}
+.tbar span{display:block;height:100%;background:var(--light);width:100%}
+.qcard{background:linear-gradient(#0d4c59,#08303a);border-radius:20px;padding:20px}
+.qcard .q{font:700 clamp(18px,2.6vw,22px)/1.35 Manrope,sans-serif;margin:0 0 4px}
+.qopts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:14px}
+.qopts .opt b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#0b2129;color:var(--mute);font-size:13px;margin-right:8px}
+.opt.right{background:#1f5a49;border-color:var(--mint);color:#eafff8}
+.opt.wrong{background:#5a3530;border-color:var(--coral)}
+.opt:disabled{cursor:default;opacity:1}
+.decks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.deck{display:grid;gap:6px;justify-items:start;text-align:left;padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.deck:hover{border-color:var(--light)}
+.deck svg{width:48px;height:48px}.deck b{font-size:17px}.deck small{color:var(--mute);font-size:13px}
+.tog{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:16px;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--coral)}
+.final{text-align:center;padding:20px;border-radius:20px;background:linear-gradient(#0d4c59,#08303a)}
+.final .big{font-size:56px}
+.miss{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.miss b{color:var(--mint)}
+
+.petscene{position:relative;background:linear-gradient(#0a2630 0 62%,#b89c6e 62%);border-radius:20px;padding:20px 16px 8px;display:grid;justify-items:center;overflow:hidden}
+.petbox{width:min(210px,52vw);cursor:pointer}
+.petbox.jump{animation:jump .6s}.petbox.wig{animation:wig .5s}
+@keyframes jump{40%{translate:0 -40px}}@keyframes wig{25%{rotate:-6deg}75%{rotate:6deg}}
+.bubble{position:absolute;top:14px;left:14px;max-width:min(46%,260px);background:#f4efe6;color:#1a1a1a;border-radius:18px 18px 18px 4px;padding:10px 14px;font-weight:700;font-size:15px;line-height:1.35}
+@media(max-width:520px){.bubble{position:static;max-width:none;margin-top:10px;order:2}}
+.hearts{position:absolute;inset:0;pointer-events:none}
+.hearts span{position:absolute;bottom:40%;color:var(--coral);font-size:24px;animation:heart 1.2s forwards;opacity:0}
+@keyframes heart{0%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -90px}}
+.petinfo{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:14px}
+.petinfo h3{font-size:22px}
+.shells{font-weight:800;color:var(--light)}
+.stats{display:grid;gap:6px;margin-top:10px}
+.stats div{display:grid;grid-template-columns:80px minmax(0,1fr);gap:10px;align-items:center;font-weight:600;font-size:14px}
+.stats i{height:10px;border-radius:9px;background:#163c45;overflow:hidden}.stats b{display:block;height:100%;border-radius:9px}
+.shopg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.item{display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);cursor:pointer;min-height:44px}
+.item small{color:var(--mute);font-size:13px}.item.sel{border-color:var(--light);background:#3a3420}
+.item:disabled{opacity:.45;cursor:default}
+.fscene{position:relative;height:200px;border-radius:20px;overflow:hidden}
+.fscene .deckbg{position:absolute;inset:0;width:100%;height:100%}
+.fscene .who{position:absolute;right:8%;bottom:0;width:150px}
+.dlg{background:#f4efe6;color:#1a1a1a;border-radius:18px;padding:14px 16px;margin-top:-18px;position:relative}
+.dlg .nar{font-style:italic;color:#5a524a;margin-bottom:6px}.dlg .line{margin:0;font-weight:600;font-size:17px}
+.dlg .fb{margin-top:10px}
+.pax{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin-top:10px}
+.paxb{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:10px 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.paxb svg{width:64px}.paxb b{display:block}.paxb small{display:block;color:var(--mute);font-size:13px}.paxb em{font-style:normal;color:var(--mint);font-size:13px;font-weight:700}
+.paxb:disabled{opacity:.5;cursor:default}
+.letter{background:#f4efe6;color:#1a1a1a;border-radius:14px;padding:14px;font-family:Pangolin,cursive;font-size:18px;white-space:pre-wrap;margin-top:12px}
+.skysvg{display:block;width:100%;height:auto;border-radius:20px}
+.star{cursor:pointer}
+.starcard{border:2px solid;border-radius:16px;padding:12px 14px;margin-top:10px}.starcard p{margin:4px 0 0;font-weight:700}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.namecons{margin-top:16px}.namecons summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.ffhud{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-weight:700;margin-bottom:8px}
+.ffhud #ffs{margin-left:auto;font:700 22px Unbounded,sans-serif;color:var(--light)}
+.ffhud #ffc{color:var(--coral)}
+.ffcv{display:block;width:100%;height:min(420px,58vh);border-radius:20px;background:radial-gradient(ellipse at 50% 120%,#1d4a3a,#071a22 70%);touch-action:none;cursor:crosshair}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M11 28 L13 8 L17 8 L19 28Z" fill="#f4efe6"/><path d="M11.6 22 L18.4 22 L18.8 25 L11.2 25Z M12.5 13 L17.5 13 L17.8 16 L12.2 16Z" fill="#ff6b57"/><rect x="12.5" y="3" width="5" height="5" fill="#ffe9a8"/><path d="M12 3 L15 0.5 L18 3Z" fill="#ff6b57"/></svg>
+    <h1>Нічний острів</h1>
+  </div>
+  <div class="meter" title="Світло острова"><span class="bar"><span id="mbar"></span></span><span id="mtxt">0 світла</span> <small id="msh"></small> <small id="mlvl">Темна ніч</small></div>
+  <button class="btn gh" id="sos">Якщо зовсім важко</button>
+</header>
+
+<section class="map" aria-label="Мапа острова">
+  <div class="cap">
+    <h2>Острів, де стає легше</h2>
+    <p>Техніки, якими працюють психотерапевти (КПТ, ACT, DBT), ігри, новела й улюбленець. Усе пройдене запалює ліхтарі й дає мушлі.</p>
+  </div>
+  <svg id="mapsvg" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Нічний острів з маяком, печерою, пірсом, метеостанцією і стежкою ліхтарів">
+    <defs>
+      <linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030d12"/><stop offset="1" stop-color="#123a46"/></linearGradient>
+      <linearGradient id="gsea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e4b58"/><stop offset=".35" stop-color="#083540"/><stop offset="1" stop-color="#041c23"/></linearGradient>
+      <linearGradient id="gbeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff3c8" stop-opacity=".85"/><stop offset="1" stop-color="#fff3c8" stop-opacity="0"/></linearGradient>
+      <clipPath id="cisl"><path id="isl" d="M110 500 C130 430 240 400 330 395 C420 390 470 360 560 345 C640 330 700 290 790 292 C870 294 930 350 940 430 C948 490 900 520 840 528 L210 535 C150 534 100 525 110 500Z"/></clipPath>
+    </defs>
+    <rect x="-1500" y="-800" width="4000" height="1145" fill="url(#gsky)"/>
+    <g id="stars"></g>
+    <g transform="translate(330 -30)"><circle cx="150" cy="110" r="80" fill="#f6efd9" opacity=".06"/>
+    <circle cx="150" cy="110" r="38" fill="#f6efd9"/>
+    <circle cx="138" cy="100" r="7" fill="#e3dbc2"/><circle cx="162" cy="122" r="5" fill="#e3dbc2"/><circle cx="160" cy="96" r="3.5" fill="#e3dbc2"/></g>
+    <path d="M-1500 345 L60 345 C120 330 180 326 260 338 C330 325 420 330 470 345 L2500 345 Z" fill="#164552"/>
+    <rect x="-1500" y="342" width="4000" height="1000" fill="url(#gsea)"/>
+    <g fill="#f6efd9" opacity=".28" transform="translate(330 0)"><rect x="110" y="360" width="80" height="3" rx="1.5"/><rect x="125" y="376" width="52" height="3" rx="1.5"/><rect x="100" y="394" width="70" height="3" rx="1.5"/><rect x="135" y="414" width="34" height="3" rx="1.5"/></g>
+    <g stroke="#2b6c78" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"><path d="M-200 470 q20 -8 40 0 t40 0"/><path d="M40 560 q20 -8 40 0 t40 0"/><path d="M880 570 q20 -8 40 0 t40 0"/><path d="M1020 460 q20 -8 40 0 t40 0"/><path d="M-120 580 q20 -8 40 0 t40 0"/></g>
+
+    <!-- beam (behind island) -->
+    <g id="beamg" transform="translate(790 136) scale(1 .32)" opacity=".4"><g class="beamspin"><polygon points="0,-8 640,-110 640,110 0,8" fill="url(#gbeam)"/><polygon points="0,-8 -640,-110 -640,110 0,8" fill="url(#gbeam)" transform="scale(-1 1) rotate(180)"/></g></g>
+
+    <!-- island -->
+    <use href="#isl" fill="#2b5d47"/>
+    <g clip-path="url(#cisl)">
+      <path d="M0 470 C300 452 700 462 1000 436 L1000 600 L0 600Z" fill="#1d3b3d"/>
+      <path d="M0 505 C300 490 700 500 1000 480 L1000 600 L0 600Z" fill="#152e30"/>
+      <path d="M860 280 C920 320 960 380 960 600 L820 600 C880 500 880 380 820 300Z" fill="#000" opacity=".22"/>
+      <path d="M100 480 C200 405 330 398 420 392" stroke="#4d8a6a" stroke-width="5" fill="none" opacity=".7"/>
+      <path d="M500 520 C570 506 700 506 790 522 L800 545 L490 545Z" fill="#b89c6e"/>
+    </g>
+    <g fill="#244f3d"><ellipse cx="360" cy="420" rx="26" ry="10"/><ellipse cx="660" cy="350" rx="22" ry="8"/><ellipse cx="880" cy="420" rx="30" ry="10"/></g>
+
+    <!-- lantern trail -->
+    <path id="trail" d="M280 500 C340 480 380 450 440 440 C520 428 540 400 600 385 C660 370 720 350 772 305" fill="none" stroke="#c9b083" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round" opacity=".7"/>
+    <g id="lans"></g>
+
+    <!-- critic cave -->
+    <g class="spot" data-go="critic" tabindex="0" role="button" aria-label="Печера Критика">
+      <path d="M170 510 C168 430 290 425 290 510Z" fill="#3a5a57"/>
+      <path d="M186 510 C186 446 274 446 274 510Z" fill="#050f10"/>
+      <g class="eyes"><circle cx="219" cy="482" r="4" fill="#ff6b57"/><circle cx="241" cy="482" r="4" fill="#ff6b57"/></g>
+      <g class="pill" transform="translate(230 412)"><rect/><text text-anchor="middle" dy="8">Печера Критика</text></g>
+    </g>
+
+    <!-- weather station -->
+    <g class="spot" data-go="weather" tabindex="0" role="button" aria-label="Метеостанція">
+      <line x1="582" y1="338" x2="582" y2="276" stroke="#cfd8d4" stroke-width="3"/>
+      <line x1="568" y1="278" x2="596" y2="278" stroke="#cfd8d4" stroke-width="2"/>
+      <circle cx="568" cy="278" r="4" fill="#cfd8d4"/><circle cx="596" cy="278" r="4" fill="#cfd8d4"/>
+      <path d="M582 290 L604 294 L582 300Z" fill="#ff6b57"/>
+      <rect x="540" y="337" width="40" height="26" fill="#e8e1d3"/>
+      <rect x="560" y="337" width="20" height="26" fill="#bdb6a8"/>
+      <rect x="548" y="346" width="9" height="9" fill="#ffe9a8"/>
+      <path d="M534 338 L560 318 L586 338Z" fill="#ff6b57"/>
+      <path d="M560 318 L586 338 L560 338Z" fill="#c9503f"/>
+      <g class="pill" transform="translate(560 248)"><rect/><text text-anchor="middle" dy="8">Метеостанція</text></g>
+    </g>
+
+    <!-- lighthouse -->
+    <g class="spot" data-go="tower" tabindex="0" role="button" aria-label="Маяк">
+      <ellipse cx="800" cy="300" rx="44" ry="7" fill="#000" opacity=".3"/>
+      <path d="M770 300 L810 300 L801 158 L779 158Z" fill="#f4efe6"/>
+      <path d="M790 300 L810 300 L801 158 L790 158Z" fill="#cfc8bb"/>
+      <path d="M772.5 262 L807.5 262 L806 238 L774 238Z M776 210 L804 210 L803 188 L777 188Z" fill="#ff6b57"/>
+      <path d="M790 262 L807.5 262 L806 238 L790 238Z M790 210 L804 210 L803 188 L790 188Z" fill="#c9503f"/>
+      <rect x="772" y="150" width="36" height="8" fill="#2a3436"/>
+      <rect x="779" y="122" width="22" height="28" fill="#fff1c4"/>
+      <circle id="lamp" cx="790" cy="136" r="22" fill="#fff1c4" opacity=".25"/>
+      <path d="M774 122 L790 104 L806 122Z" fill="#ff6b57"/>
+      <rect x="786" y="294" width="9" height="6" fill="#2a3436"/>
+      <g class="pill" transform="translate(880 210)"><rect/><text text-anchor="middle" dy="8">Маяк</text></g>
+    </g>
+
+    <!-- path label -->
+    <g class="spot" data-go="path" tabindex="0" role="button" aria-label="Ліхтарна стежка">
+      <g class="pill" transform="translate(470 478)"><rect/><text text-anchor="middle" dy="8">Ліхтарна стежка</text></g>
+    </g>
+
+    <!-- pier -->
+    <g class="spot" data-go="fish" tabindex="0" role="button" aria-label="Пірс рибалки думок">
+      <polygon points="384,518 412,518 432,600 396,600" fill="#6b4a33"/>
+      <polygon points="398,518 412,518 432,600 414,600" fill="#563a28"/>
+      <g stroke="#3e2a1d" stroke-width="2"><line x1="387" y1="535" x2="416" y2="535"/><line x1="389" y1="552" x2="420" y2="552"/><line x1="392" y1="570" x2="424" y2="570"/><line x1="394" y1="588" x2="428" y2="588"/></g>
+      <rect x="392" y="590" width="6" height="22" fill="#3e2a1d"/><rect x="426" y="590" width="6" height="22" fill="#3e2a1d"/>
+      <path d="M420 580 L478 528" stroke="#c9b083" stroke-width="3"/>
+      <path d="M478 528 Q490 560 488 592" stroke="#cfe3df" stroke-width="1" fill="none"/>
+      <circle cx="488" cy="592" r="3.5" fill="#ff6b57"/>
+      <g class="pill" transform="translate(300 566)"><rect/><text text-anchor="middle" dy="8">Пірс думок</text></g>
+    </g>
+
+    <!-- sky constellation -->
+    <g class="spot" data-go="sky" tabindex="0" role="button" aria-label="Небо сузір’їв">
+      <rect x="590" y="30" width="110" height="80" fill="transparent"/>
+      <polyline points="600,80 622,52 650,60 672,40 690,70" fill="none" stroke="#ffe9a8" stroke-opacity=".5" stroke-width="1.5"/>
+      <g fill="#ffe9a8"><circle cx="600" cy="80" r="3"/><circle cx="622" cy="52" r="3.5"/><circle cx="650" cy="60" r="2.5"/><circle cx="672" cy="40" r="4"/><circle cx="690" cy="70" r="3"/></g>
+      <g class="pill" transform="translate(645 128)"><rect/><text text-anchor="middle" dy="8">Небо сузір’їв</text></g>
+    </g>
+    <!-- fireflies -->
+    <g class="spot" data-go="ff" tabindex="0" role="button" aria-label="Світлячки">
+      <g class="twk"><circle cx="372" cy="350" r="9" fill="#ffd36e" opacity=".25"/><circle cx="372" cy="350" r="3" fill="#ffd36e"/></g>
+      <g class="twk" style="animation-delay:1s"><circle cx="410" cy="338" r="9" fill="#8fd3c8" opacity=".25"/><circle cx="410" cy="338" r="3" fill="#8fd3c8"/></g>
+      <g class="twk" style="animation-delay:2s"><circle cx="440" cy="356" r="9" fill="#ffd36e" opacity=".25"/><circle cx="440" cy="356" r="3" fill="#ffd36e"/></g>
+      <g class="pill" transform="translate(400 304)"><rect/><text text-anchor="middle" dy="8">Світлячки</text></g>
+    </g>
+    <!-- ferry -->
+    <g class="spot" data-go="ferry" tabindex="0" role="button" aria-label="Нічний пором">
+      <path d="M0 568 L120 568 L108 590 L12 590Z" fill="#f4efe6"/><path d="M60 568 L120 568 L108 590 L60 590Z" fill="#cfc8bb"/>
+      <rect x="22" y="550" width="62" height="18" fill="#2a4a5a"/><g fill="#ffe9a8"><rect x="28" y="555" width="8" height="7"/><rect x="42" y="555" width="8" height="7"/><rect x="56" y="555" width="8" height="7"/></g>
+      <rect x="70" y="536" width="9" height="14" fill="#ff6b57"/><rect x="0" y="576" width="120" height="3" fill="#ff6b57"/>
+      <g class="pill" transform="translate(70 522)"><rect/><text text-anchor="middle" dy="8">Нічний пором</text></g>
+    </g>
+    <!-- pet -->
+    <g class="spot" data-go="pet" tabindex="0" role="button" aria-label="Хатинка улюбленця">
+      <g id="mappet"></g>
+      <g class="pill" id="petpill" transform="translate(656 450)"><rect/><text text-anchor="middle" dy="8">Улюбленець</text></g>
+    </g>
+    <!-- pearl bay -->
+    <g class="spot" data-go="pearl" tabindex="0" role="button" aria-label="Перлинна бухта">
+      <ellipse cx="40" cy="466" rx="30" ry="6" fill="#041c23" opacity=".5"/>
+      <path d="M18 462 C18 440 62 440 62 462Z" fill="#f4efe6"/><path d="M40 440 C52 441 62 448 62 462 L40 462Z" fill="#cfc8bb"/>
+      <rect x="38" y="400" width="4" height="44" fill="#cfd8d4"/>
+      <rect x="42" y="402" width="34" height="24" fill="#ff6b57"/><path d="M42 402 L48 402 L76 422 L76 426 L70 426 L42 406Z" fill="#fff"/>
+      <g class="pill" transform="translate(60 372)"><rect/><text text-anchor="middle" dy="8">Перлинна бухта</text></g>
+    </g>
+
+    <!-- boats -->
+    <g class="spot" data-go="boats" tabindex="0" role="button" aria-label="Берег човників">
+      <g transform="translate(610 556)"><path d="M-22 0 L22 0 L14 10 L-14 10Z" fill="#f4efe6"/><path d="M0 0 L0 -26 L16 0Z" fill="#f4efe6"/><path d="M0 0 L0 -26 L-12 0Z" fill="#cfc8bb"/></g>
+      <g transform="translate(700 574) scale(.75)"><path d="M-22 0 L22 0 L14 10 L-14 10Z" fill="#f4efe6"/><path d="M0 0 L0 -26 L16 0Z" fill="#f4efe6"/><path d="M0 0 L0 -26 L-12 0Z" fill="#cfc8bb"/></g>
+      <g transform="translate(770 560) scale(.55)"><path d="M-22 0 L22 0 L14 10 L-14 10Z" fill="#f4efe6"/><path d="M0 0 L0 -26 L16 0Z" fill="#f4efe6"/><path d="M0 0 L0 -26 L-12 0Z" fill="#cfc8bb"/></g>
+      <g class="pill" transform="translate(870 566)"><rect/><text text-anchor="middle" dy="8">Берег човників</text></g>
+    </g>
+  </svg>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div id="quest"></div>
+    <div class="sec-h"><h2>Куди підемо?</h2><span class="small">Обирай за тим, що зараз відбувається</span></div>
+    <div class="places" id="places"></div>
+  </div>
+</section>
+
+<section class="band chest">
+  <div class="wrap">
+    <div class="sec-h"><h2>Твоя скриня</h2><button class="btn gh" id="wipe">Стерти прогрес</button></div>
+    <div class="cols" id="chest"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Гра-тренажер технік із КПТ, ACT і DBT. Вона може полегшити день, але не замінює психотерапевта. Усе, що ти пишеш, зберігається лише в цьому браузері.</div>
+</footer>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ovt">
+  <div class="sheet">
+    <div class="sh-top"><div><small id="ovs"></small><h2 id="ovt"></h2></div><button class="x" id="ovx" aria-label="Закрити">×</button></div>
+    <div id="stage"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='nichnyi-ostriv-v1';
+const fresh=()=>({light:0,critic:'',fish:[],weather:[],quest:null,values:[],best:{cbt:0,med:0,mix:0},learn:{},shells:0,pet:null,ferry:[],stars:[],cons:{},letter:'',ffbest:0});
+let S=fresh();
+let tick=null,raf=0;
+const plural=(n,f)=>{const a=n%10,b=n%100;return f[a===1&&b!==11?0:a>=2&&a<=4&&(b<10||b>=20)?1:2]};
+
+/* ---------- drawings ---------- */
+const FISH=(c,w=52)=>`<svg viewBox="0 0 60 30" width="${w}" aria-hidden="true"><path d="M4 15 C14 1 36 1 46 15 C36 29 14 29 4 15Z" fill="${c}"/><path d="M44 15 L58 4 L54 15 L58 26Z" fill="${c}"/><path d="M20 6 C26 10 26 20 20 24" stroke="#0003" stroke-width="2" fill="none"/><circle cx="13" cy="13" r="2.6" fill="#0b2129"/></svg>`;
+const BOSS=`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="190" rx="72" ry="8" fill="#000" opacity=".4"/><path d="M40 185 C18 120 34 38 100 28 C166 38 182 120 160 185 C150 170 140 186 128 172 C118 187 108 170 100 185 C92 170 82 187 72 172 C60 186 50 170 40 185Z" fill="#1b3237"/><path d="M100 28 C166 38 182 120 160 185 C150 170 140 186 128 172 C142 120 136 60 100 28Z" fill="#0f1f22"/><path d="M58 62 C70 44 86 36 100 34" stroke="#36585e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M60 90 L92 102" stroke="#ff6b57" stroke-width="6" stroke-linecap="round"/><path d="M140 90 L108 102" stroke="#ff6b57" stroke-width="6" stroke-linecap="round"/><circle cx="78" cy="110" r="10" fill="#ff6b57"/><circle cx="122" cy="110" r="10" fill="#ff6b57"/><circle cx="80" cy="112" r="4" fill="#3d0f09"/><circle cx="120" cy="112" r="4" fill="#3d0f09"/><path d="M70 142 Q100 126 130 142 L121 151 L113 142 L105 152 L97 142 L89 152 L81 142 Z" fill="#ffe9a8"/></svg>`;
+const CUTE=`<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="184" rx="46" ry="7" fill="#000" opacity=".35"/><path d="M100 80 C96 66 106 60 100 48" stroke="#8fd3c8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="44" r="8" fill="#ffe9a8"/><path d="M50 178 C40 120 60 80 100 80 C140 80 160 120 150 178Z" fill="#8fd3c8"/><path d="M100 80 C140 80 160 120 150 178 L128 178 C142 132 132 96 100 80Z" fill="#69b1a7"/><circle cx="82" cy="130" r="13" fill="#0b2129"/><circle cx="118" cy="130" r="13" fill="#0b2129"/><circle cx="86" cy="125" r="4.5" fill="#fff"/><circle cx="122" cy="125" r="4.5" fill="#fff"/><ellipse cx="66" cy="152" rx="9" ry="5" fill="#ff6b57" opacity=".55"/><ellipse cx="134" cy="152" rx="9" ry="5" fill="#ff6b57" opacity=".55"/><path d="M92 156 Q100 162 108 156" stroke="#0b2129" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+const BOAT=t=>`<svg viewBox="0 0 160 110" aria-hidden="true"><path d="M8 70 L152 70 L128 96 L32 96Z" fill="#f4efe6"/><path d="M80 70 L152 70 L128 96 L80 96Z" fill="#d8d1c4"/><path d="M80 70 L80 8 L128 70Z" fill="#f4efe6"/><path d="M80 70 L80 8 L40 70Z" fill="#cfc8bb"/><text x="80" y="88" text-anchor="middle" font-size="9" font-family="Manrope" font-weight="700" fill="#5a524a">${esc(t.slice(0,26))}${t.length>26?'…':''}</text></svg>`;
+const CLOUD=(f,y=0)=>`<path d="M14 ${44+y} C5 ${44+y} 5 ${31+y} 15 ${31+y} C15 ${20+y} 29 ${16+y} 34 ${25+y} C40 ${18+y} 53 ${22+y} 51 ${33+y} C60 ${34+y} 59 ${44+y} 51 ${44+y} Z" fill="${f}"/>`;
+const ICO={
+ sun:`<circle cx="32" cy="32" r="13" fill="#ffd36e"/><g stroke="#ffd36e" stroke-width="4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="32" y1="9" x2="32" y2="3" transform="rotate(${a} 32 32)"/>`).join('')}</g>`,
+ cloud:`<circle cx="44" cy="20" r="9" fill="#ffd36e"/>${CLOUD('#d9e7e4',4)}`,
+ rain:`${CLOUD('#b8ccd0',-6)}<g stroke="#7fb0e0" stroke-width="4" stroke-linecap="round"><line x1="20" y1="46" x2="16" y2="56"/><line x1="32" y1="46" x2="28" y2="56"/><line x1="44" y1="46" x2="40" y2="56"/></g>`,
+ storm:`${CLOUD('#7b8f95',-6)}<polygon points="34,38 24,52 31,52 27,62 42,46 34,46 38,38" fill="#ffe9a8"/>`,
+ wind:`<g stroke="#cfe3df" stroke-width="4" fill="none" stroke-linecap="round"><path d="M6 22 H40 a7 7 0 1 0 -7 -7"/><path d="M6 34 H50 a7 7 0 1 1 -7 7"/><path d="M12 46 H32"/></g>`,
+ fog:`<g stroke="#b8ccd0" stroke-width="5" stroke-linecap="round"><line x1="8" y1="20" x2="48" y2="20"/><line x1="16" y1="31" x2="56" y2="31"/><line x1="6" y1="42" x2="42" y2="42"/><line x1="18" y1="53" x2="50" y2="53"/></g>`
+};
+const ico=k=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ICO[k]}</svg>`;
+const PICO={
+ critic:`<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M6 52 C6 18 50 18 50 52Z" fill="#3a5a57"/><path d="M12 52 C12 26 44 26 44 52Z" fill="#050f10"/><circle cx="23" cy="40" r="3" fill="#ff6b57"/><circle cx="33" cy="40" r="3" fill="#ff6b57"/></svg>`,
+ fish:`<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#0c4653"/><g transform="translate(4 14) scale(.8)">${FISH('#ffe9a8').replace(/<\/?svg[^>]*>/g,'')}</g></svg>`,
+ boats:`<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#0c4653"/><path d="M8 36 L48 36 L41 45 L15 45Z" fill="#f4efe6"/><path d="M28 36 L28 12 L42 36Z" fill="#f4efe6"/><path d="M28 36 L28 12 L17 36Z" fill="#cfc8bb"/></svg>`,
+ weather:`<svg viewBox="0 0 64 64" aria-hidden="true">${ICO.storm}</svg>`,
+ path:`<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="20" r="16" fill="#ffe9a8" opacity=".3"/><rect x="26" y="24" width="4" height="28" fill="#36575a"/><rect x="21" y="12" width="14" height="14" rx="3" fill="#ffe9a8"/><path d="M19 12 L28 5 L37 12Z" fill="#36575a"/></svg>`,
+ pet:`<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M50 178 C40 120 60 80 100 80 C140 80 160 120 150 178Z" fill="#8fd3c8"/><circle cx="82" cy="130" r="13" fill="#0b2129"/><circle cx="118" cy="130" r="13" fill="#0b2129"/><path d="M100 80 C96 66 106 60 100 48" stroke="#8fd3c8" stroke-width="6" fill="none"/><circle cx="100" cy="44" r="10" fill="#ffe9a8"/><path d="M90 154 Q100 164 110 154" stroke="#0b2129" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+ ferry:`<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#0c4653"/><path d="M6 32 L50 32 L44 44 L12 44Z" fill="#f4efe6"/><rect x="14" y="22" width="26" height="10" fill="#2a4a5a"/><g fill="#ffe9a8"><rect x="17" y="25" width="5" height="4"/><rect x="25" y="25" width="5" height="4"/><rect x="33" y="25" width="5" height="4"/></g><rect x="34" y="14" width="5" height="8" fill="#ff6b57"/></svg>`,
+ sky:`<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#06141b"/><polyline points="10,38 20,20 32,28 46,14" fill="none" stroke="#ffe9a8" stroke-opacity=".6" stroke-width="2"/><g fill="#ffe9a8"><circle cx="10" cy="38" r="3"/><circle cx="20" cy="20" r="3.5"/><circle cx="32" cy="28" r="2.5"/><circle cx="46" cy="14" r="4"/></g><circle cx="40" cy="44" r="2.5" fill="#8fd3c8"/></svg>`,
+ ff:`<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#06141b"/><circle cx="20" cy="22" r="10" fill="#ffd36e" opacity=".3"/><circle cx="20" cy="22" r="4" fill="#ffd36e"/><circle cx="38" cy="36" r="10" fill="#8fd3c8" opacity=".3"/><circle cx="38" cy="36" r="4" fill="#8fd3c8"/><circle cx="40" cy="14" r="2" fill="#ffd36e"/></svg>`,
+ pearl:`<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#0c4653"/><path d="M8 40 C8 20 48 20 48 40Z" fill="#f2a7b5"/><path d="M28 21 C40 22 48 29 48 40 L28 40Z" fill="#d98797"/><path d="M8 40 L48 40 L44 46 L12 46Z" fill="#d98797"/><circle cx="28" cy="36" r="7" fill="#f4efe6"/><circle cx="26" cy="34" r="2" fill="#fff"/></svg>`,
+ tower:`<svg viewBox="0 0 56 56" aria-hidden="true"><path d="M21 54 L24 16 L32 16 L35 54Z" fill="#f4efe6"/><path d="M22.5 42 L33.5 42 L34 47 L22 47Z M23.5 26 L32.5 26 L33 31 L23 31Z" fill="#ff6b57"/><rect x="24" y="7" width="8" height="9" fill="#ffe9a8"/><path d="M22 7 L28 1 L34 7Z" fill="#ff6b57"/><path d="M32 11 L56 4 L56 18Z" fill="#ffe9a8" opacity=".5"/></svg>`
+};
+
+/* ---------- data ---------- */
+const PLACES=[
+ {id:'critic',n:'Печера Критика',w:'Коли внутрішній голос гризе й знецінює',t:'Бос-файт · самоспівчуття, IFS'},
+ {id:'fish',n:'Пірс думок',w:'Коли одна думка тягне на дно',t:'КПТ · когнітивні викривлення'},
+ {id:'boats',n:'Берег човників',w:'Коли думка липне й не відпускає',t:'ACT · когнітивна дефузія'},
+ {id:'weather',n:'Метеостанція',w:'Коли незрозуміло, що взагалі зі мною',t:'Емоційна гранулярність'},
+ {id:'path',n:'Ліхтарна стежка',w:'Коли накриває прямо зараз',t:'DBT · заземлення, TIPP'},
+ {id:'tower',n:'Маяк',w:'Коли нема сил і сенсу',t:'ACT · цінності, поведінкова активація'},
+ {id:'pet',n:'Хатинка улюбленця',w:'Коли хочеться когось потурбувати — і щоб турбували тебе',t:'Турбота · самоспівчуття'},
+ {id:'ferry',n:'Нічний пором',w:'Коли хочеться історії, а не вправ',t:'Новела · валідація, сократичні питання'},
+ {id:'sky',n:'Небо сузір’їв',w:'Коли критик каже, що ти нічого не вмієш',t:'Банк доказів · позитивні дані'},
+ {id:'ff',n:'Світлячки',w:'Коли думки крутяться по колу',t:'Аркада · тренування уваги (ATT)'},
+ {id:'pearl',n:'Перлинна бухта',w:'Коли хочеться просто пограти — і з користю',t:'Гра на бали · основи КПТ і Medical English'},
+];
+const LV=[[0,'Темна ніч'],[3,'Перші вогники'],[8,'Острів прокидається'],[15,'Світло видно з моря'],[25,'Маяк на повну']];
+
+const CRIT=[
+ {t:'Всі довкола вже розібралися з життям. Лише ти досі пасеш задніх.',o:[
+  ['Так, правда. Я безнадійний випадок.','agree'],
+  ['Я бачу чужі вітрини, а не їхні закулісся. У 18 ніхто нічого остаточно не «розібрав».','real'],
+  ['Порівнювати себе боляче. Мені можна йти власним темпом.','kind']]},
+ {t:'Ти знову все зіпсуєш. Як завжди.',o:[
+  ['Замовкни! Ненавиджу тебе!','fight'],
+  ['«Як завжди» — неправда. Я пам’ятаю моменти, коли все вийшло.','real'],
+  ['Схоже, ти боїшся, що мені буде боляче. Дякую. Але я все одно спробую.','kind']]},
+ {t:'Скажеш, що думаєш, — і з тебе посміються.',o:[
+  ['Тоді краще мовчати. Завжди.','agree'],
+  ['Можуть і посміятися — неприємно, але переживу. А можуть почути.','real'],
+  ['Мій голос має право звучати, навіть якщо тремтить.','kind']]},
+ {t:'Відпочинок треба заслужити. Спершу — ще більше справ.',o:[
+  ['Окей, полежу колись потім.','agree'],
+  ['Відпочинок — не нагорода, а паливо. Без нього я зроблю менше, а не більше.','real'],
+  ['Я людина, а не машина продуктивності. Сьогодні я відпочиваю.','kind']]},
+ {t:'Нікому не цікаво, що в тебе на душі. Не навантажуй людей.',o:[
+  ['Так, усім байдуже.','agree'],
+  ['Я не знаю, що думають інші, поки не спитаю. Це читання думок.','real'],
+  ['Мої почуття — не тягар. Близьким важливо, як я.','kind']]},
+ {t:'Подивись на себе. З тобою щось не так.',o:[
+  ['Сам ти мерзотний! Я тебе знищу!','fight'],
+  ['«Щось не так» — це ярлик, а не факт. Що конкретно? І чи це правда?','real'],
+  ['Зі мною все гаразд для людини, якій зараз важко.','kind']]},
+ {t:'Ти забагато відчуваєш. Це слабкість.',o:[
+  ['А ти жалюгідний голос у голові! Геть!','fight'],
+  ['Чутливість — це висока роздільна здатність. Через неї я помічаю красу й людей.','real'],
+  ['Я відчуваю багато. І цю частину себе я хочу берегти.','kind']]},
+];
+const FX={
+ agree:[16,'Згода з критиком його годує — він став більшим. Спробуй інакше.','bad','grow'],
+ fight:[8,'Удар відскочив. Сварити критика — це та сама самокритика, тільки голосніше.','bad','grow'],
+ real:[-30,'Перевірка фактів! Критик не витримує конкретики.','good','hit'],
+ kind:[-36,'Критичний удар! Самоспівчуття — його криптоніт: з добротою до себе він не вміє сперечатися.','good','hit']
+};
+
+const SPEC=[
+ {k:'cat',n:'Апокаліпсус',d:'Катастрофізація',q:'Найгірший сценарій здається єдино можливим.',c:'#ff6b57',h:'Найгірше можливе, але не єдине. Найімовірніше буде…'},
+ {k:'mind',n:'Телепат-окунь',d:'Читання думок',q:'Ти «знаєш», що думають інші — без доказів.',c:'#8fd3c8',h:'Я не знаю, що вони думають. Інші пояснення: …'},
+ {k:'bw',n:'Чорно-біла камбала',d:'Все або нічого',q:'Або ідеально, або провал. Без сірого.',c:'#f4efe6',h:'Між «ідеально» і «провал» є: …'},
+ {k:'fort',n:'Риба-ворожка',d:'Передбачення',q:'Майбутнє «точно» буде поганим.',c:'#b9a5e8',h:'Я не бачу майбутнього. Що я можу зробити вже зараз: …'},
+ {k:'lab',n:'Риба-етикетка',d:'Ярлики',q:'Одна дія стає вироком: «я нуль».',c:'#ffd36e',h:'Це був один вчинок, а не вся я / весь я. Насправді я ще й …'},
+ {k:'must',n:'Сержант-щука',d:'«Мушу» і «повинен»',q:'Жорсткі правила і покарання себе за них.',c:'#e89a6b',h:'Було б добре, якби… але я не мушу. Мені можна …'},
+ {k:'emo',n:'Туманний сом',d:'Емоційне міркування',q:'«Відчуваю — значить, так і є».',c:'#7fb0e0',h:'Почуття реальне, але це не доказ. Факти кажуть: …'},
+ {k:'disc',n:'Риба-гумка',d:'Знецінення хорошого',q:'Успіхи «не рахуються», «просто пощастило».',c:'#f2a7b5',h:'Це теж рахується, бо …'},
+];
+const PRE=[
+ {t:'На сесії я все завалю, і далі все піде шкереберть.',s:['fort','cat']},
+ {t:'Мені не відповідають вже 3 години — мене ігнорують.',s:['mind']},
+ {t:'Одна помилка — і я повний нуль.',s:['lab','bw']},
+ {t:'Мені вже давно мало б стати краще.',s:['must']},
+ {t:'Мені тривожно — значить, щось точно станеться.',s:['emo','fort']},
+ {t:'Мене похвалили, але це просто з ввічливості.',s:['disc','mind']},
+];
+
+const TRICK=[
+ {k:'notice',n:'«Я помічаю думку…»',w:'Між тобою і думкою з’являється відстань. Ти — не думка, ти той, хто її помічає.'},
+ {k:'toon',n:'Мультяшним голосом',w:'Мозок звик сприймати цю фразу серйозно. Смішний голос ламає звичку: зміст той самий, а влада менша.'},
+ {k:'fast',n:'Слово 30 разів',w:'Ефект Тітченера (1916): якщо повторювати слово швидко, воно стає просто звуками. Разом зі значенням тане і жало.'},
+ {k:'sing',n:'Проспівати',w:'Проспівай думку на мотив «Happy Birthday». Та сама думка, але вже як дурнувата пісенька, а не наказ.'},
+];
+
+const WX=[
+ {k:'sun',n:'Ясно',s:'світло, тепло',e:['спокій','радість','вдячність','натхнення','гордість','ніжність'],m:'Мозок тримає погане, як липучка, а хороше — як тефлон. Хороші моменти варто «доварювати».',a:'Розтягни момент на 30 секунд: де це відчуття в тілі, на що воно схоже, якого воно кольору?',go:'tower'},
+ {k:'cloud',n:'Хмарно',s:'щось тисне',e:['сором','провина','ніяковість','невпевненість','заздрість','образа'],m:'Провина каже: «вчинок був поганий» — це можна виправити. Сором каже: «я — погана людина». Це вже ярлик, а не факт.',a:'Злови думку, яка стоїть за цим відчуттям, і перевір її на Пірсі думок.',go:'fish'},
+ {k:'rain',n:'Злива',s:'сльози близько',e:['сум','туга','самотність','розчарування','жаль','втрата'],m:'Сум — ціна того, що щось було важливим. Його не треба ремонтувати, йому треба місце.',a:'Дай суму тепло, а не поради: гарячий напій у долонях, плед, пісня, яка не підбадьорює, а розуміє. 10 хвилин дозволу сумувати.',go:'boats'},
+ {k:'storm',n:'Гроза',s:'кипить',e:['роздратування','злість','лють','обурення','безсилля','ревнощі'],m:'Злість — охоронниця кордонів. Часто вона означає: щось важливе для тебе порушили.',a:'Спершу тіло: 60 секунд інтенсивного руху — присідання чи біг на місці, поки серце не застукає. Потім спитай себе: яку межу перетнули?',go:'critic'},
+ {k:'wind',n:'Буревій',s:'все крутиться',e:['тривога','паніка','страх','нервовість','перевантаження','напруга'],m:'Тривога — сигналізація, яка часто спрацьовує без пожежі. Вона дуже гучна, але не небезпечна.',a:'Холод: вмий обличчя дуже холодною водою або притисни щось холодне до щік на 30 секунд. Це вмикає рефлекс, що сповільнює серце (DBT, TIPP).',go:'path'},
+ {k:'fog',n:'Туман',s:'нічого не хочеться',e:['апатія','втома','порожнеча','нудьга','оніміння','розгубленість'],m:'У тумані не чекають на мотивацію: вона приходить після дії, а не до неї.',a:'Правило двох хвилин: одна крихітна дія — відкрити вікно, помити одну чашку, вийти на балкон. Не більше.',go:'tower'},
+];
+const BODY=['Голова','Щелепа','Горло','Груди','Живіт','Плечі','Руки','Ноги','Не відчуваю ніде'];
+
+const MIS=[
+ {t:'Знайди очима 5 речей синього кольору. Тапай на кожну.',k:'tap',n:5},
+ {t:'Торкнись чотирьох речей: шорсткої, гладкої, холодної і м’якої.',k:'tap',n:4},
+ {t:'Рахуй від 100 назад, щоразу віднімаючи 7. Впиши п’ять чисел.',k:'seven'},
+ {t:'Притисни стопи в підлогу, наче підлога — величезна кнопка. Тримай.',k:'timer',n:15},
+ {t:'Стисни все тіло: кулаки, плечі, щелепу, пальці ніг. На нулі — різко відпусти.',k:'timer',n:7},
+ {t:'Прислухайся. Знайди 3 звуки: найдальший, найближчий і найтихіший.',k:'tap',n:3},
+ {t:'Опиши предмет поруч так, ніби ти прибулець і бачиш таке вперше.',k:'text'},
+ {t:'Назви подумки тварину на кожну літеру слова «МАЯК».',k:'tap',n:4},
+ {t:'Порахуй усі кути, які бачиш навколо. Впиши число.',k:'num'},
+ {t:'Знайди дрібницю, яку легко не помітити: подряпину, тінь, пилинку. Роздивляйся її.',k:'timer',n:10},
+ {t:'Візьми в долоню щось холодне — склянку води, ложку, телефон — і тримай.',k:'timer',n:20},
+ {t:'Назви 5 речей, які ти бачиш, що починаються на літеру «К».',k:'tap',n:5},
+];
+
+const VAL=[
+ ['Творчість',['Зроби щось навмисно криве за 10 хвилин: скетч, 4 рядки, біт.','Сфотографуй 5 цікавих тіней.']],
+ ['Близькість',['Напиши комусь одне речення: що тобі в цій людині подобається.','Поклич когось на 20-хвилинну прогулянку.']],
+ ['Пригоди',['Пройди сьогодні новим маршрутом.','Скуштуй щось абсолютно нове для себе.']],
+ ['Знання',['Подивись 10-хвилинне відео на тему, від якої кайфуєш.','Знайди один дивний факт і розкажи комусь.']],
+ ['Свобода',['Виділи 30 хвилин, у які ти нічого не мусиш.','Скажи «ні» одній справі, яка тобі не потрібна.']],
+ ['Турбота',['Зроби комусь дрібну приємність анонімно.','Полий рослину або нагодуй птахів.']],
+ ['Гумор',['Знайди мем, з якого реально смієшся, і надішли другу.','Придумай дурнувату назву своєму дню.']],
+ ['Тіло',['15 хвилин руху під 3 улюблені треки.','Приготуй собі щось смачне, не поспішаючи.']],
+ ['Краса',['Знайди 3 красиві речі по дорозі й сфотографуй.','Прибери один куточок кімнати, щоб він тішив око.']],
+ ['Сміливість',['Зроби перший крок у справі, яку відкладаєш через страх.','Постав питання, яке соромно поставити.']],
+ ['Спокій',['20 хвилин без екрана: чай і вікно.','Ляж сьогодні на 30 хвилин раніше.']],
+ ['Справедливість',['Підтримай людину, з якою вчинили нечесно.','Задонать хоч 20 гривень на справу, у яку віриш.']],
+ ['Гра',['Пограй у щось без мети перемогти.','Влаштуй собі 10-хвилинний челендж.']],
+ ['Природа',['Вийди надвір і знайди 3 різні листки чи камінці.','Дивись на небо 3 хвилини.']],
+ ['Чесність',['Скажи комусь, як ти насправді, а не «норм».','Запиши одну правду про себе, яку зазвичай ховаєш.']],
+ ['Незалежність',['Зроби одну справу, яку зазвичай роблять за тебе.','Сплануй вечір лише за власним бажанням.']],
+];
+
+/* ---------- state ---------- */
+function load(d){let ls={};try{ls=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}Object.assign(S,ls,d&&typeof d.light==='number'?d:{})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function today(){const d=new Date();return d.toLocaleDateString('uk-UA',{day:'numeric',month:'short'})}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600)}
+function gain(n,m,sh){sh=sh??n*5;S.light+=n;S.shells=(S.shells||0)+sh;save();drawAll();toast(`+${n} світла · +${sh} ${plural(sh,['мушля','мушлі','мушель'])} · ${m}`)}
+
+/* ---------- map ---------- */
+function initMap(){
+ let st='';let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+ for(let i=0;i<110;i++){const x=-700+r()*2400,y=-500+r()*820,s=.6+r()*1.4;st+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${s.toFixed(1)}" fill="#f6efd9" ${i%4?'':'class="twk" style="animation-delay:'+(r()*3).toFixed(1)+'s"'} opacity="${(.4+r()*.6).toFixed(2)}"/>`}
+ $('#stars').innerHTML=st;
+ const p=$('#trail'),L=p.getTotalLength();let ls='';
+ for(let i=0;i<12;i++){const pt=p.getPointAtLength(L*(i+.5)/12);ls+=`<g class="lan" transform="translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})"><circle class="glow" cy="-22" r="16"/><rect x="-1.5" y="-18" width="3" height="18" fill="#2a3436"/><rect class="bulb" x="-5" y="-28" width="10" height="11" rx="2"/><path d="M-6 -28 L0 -33 L6 -28Z" fill="#2a3436"/></g>`}
+ $('#lans').innerHTML=ls;
+ sizePills();bindMap();
+}
+function sizePills(){document.querySelectorAll('.pill').forEach(g=>{const t=g.querySelector('text'),b=t.getBBox(),rc=g.querySelector('rect');rc.setAttribute('x',b.x-16);rc.setAttribute('y',-19);rc.setAttribute('width',b.width+32);rc.setAttribute('height',38);rc.setAttribute('rx',19)})}
+function bindMap(){
+ document.querySelectorAll('.spot').forEach(g=>{g.addEventListener('click',()=>open(g.dataset.go));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(g.dataset.go)}})});
+ $('#places').innerHTML=PLACES.map(p=>`<button class="place" data-go="${p.id}">${PICO[p.id]}<span><h3>${p.n}</h3><p>${p.w}</p><span class="tag">${p.t}</span></span></button>`).join('');
+ $('#places').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)open(b.dataset.go)});
+}
+function drawAll(){
+ const l=S.light;
+ document.querySelectorAll('.lan').forEach((g,i)=>g.classList.toggle('on',i<l));
+ $('#beamg').setAttribute('opacity',(.18+Math.min(l,25)*.03).toFixed(2));
+ $('#lamp').setAttribute('opacity',(.2+Math.min(l,25)*.025).toFixed(2));
+ $('#mtxt').textContent=`${l} світла`;
+ $('#msh').textContent=`${S.shells||0} ${plural(S.shells||0,['мушля','мушлі','мушель'])}`;
+ const pp=S.pet;$('#mappet').innerHTML=`<svg x="624" y="470" width="64" height="66" viewBox="0 0 200 200">${petSVG(pp||{xp:0,wear:[]},{mood:pp?undefined:'ok'}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
+ const pt=$('#petpill text'),nm=pp?pp.name:'Улюбленець';if(pt.textContent!==nm){pt.textContent=nm;sizePills()}
+ $('#mbar').style.width=Math.min(100,l/25*100)+'%';
+ $('#mlvl').textContent=LV.filter(v=>l>=v[0]).pop()[1];
+ const q=S.quest;
+ $('#quest').innerHTML=q?(q.done?`<div class="quest"><p><b>Квест від маяка виконано</b>${esc(q.t)}</p><button class="btn" data-q="new">Новий квест</button></div>`:`<div class="quest"><p><b>Квест від маяка · ${esc(q.v)}</b>${esc(q.t)}</p><button class="btn" data-q="done">Виконано</button></div>`):'';
+ drawChest();
+}
+$('#quest').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;if(b.dataset.q==='done'){S.quest.done=true;gain(3,'квест виконано')}else open('tower')});
+
+function drawChest(){
+ const f=S.fish.slice(0,5),w=S.weather.slice(0,8);
+ $('#chest').innerHTML=`
+ <div class="box"><h3>Акваріум переписаних думок</h3>${f.length?f.map(x=>`<div class="gfish">${FISH('#ffd36e',40)}<div><s>${esc(x.t)}</s><span>${esc(x.nt)}</span><div class="small">віра в стару думку: ${x.b0}% → ${x.b1}%</div></div></div>`).join(''):'<p class="small">Тут плаватимуть золоті рибки — думки, які ти переписуєш на Пірсі.</p>'}</div>
+ <div class="box"><h3>Журнал погоди</h3>${w.length?`<div class="wlog">${w.map(x=>`<div>${ico(x.k)}<span>${esc(x.e)}</span><span class="small">${esc(x.d)} · ${x.i}/10</span></div>`).join('')}</div>`:'<p class="small">Кожен прогноз з Метеостанції лягає сюди — з часом видно, яка погода в тебе буває найчастіше.</p>'}</div>
+ <div class="box"><h3>Перлини знань</h3>${(()=>{const L=S.learn||{},n=p=>Object.keys(L).filter(k=>k[0]===p&&L[k]>=2).length,B=S.best||{};return `<div class="cols" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div><div class="big">${n('c')}</div><span class="small">понять КПТ засвоєно</span></div><div><div class="big">${n('m')}</div><span class="small">медичних слів засвоєно</span></div></div><p class="small" style="margin-top:12px">Рекорди: КПТ ${B.cbt||0} · Medical English ${B.med||0} · Мікс ${B.mix||0}</p>`})()}</div>
+ <div class="box"><h3>Небо й пором</h3><div class="cols" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><div><div class="big">${(S.stars||[]).length}</div><span class="small">зірок на небі</span></div><div><div class="big">${(S.ferry||[]).length}/3</div><span class="small">пасажирам стало легше</span></div></div>${S.letter?`<h3 style="margin-top:16px">Лист собі</h3><p class="letter" style="margin:0">${esc(S.letter)}</p>`:''}</div>
+ <div class="box"><h3>Твій Критик</h3>${S.critic?`<div class="big">${esc(S.critic)}</div><p class="small" style="margin-top:8px">Приручено. Коли почуєш його — скажи: «Привіт, ${esc(S.critic)}. Я тебе чую. Далі я розберуся».</p>`:'<p class="small">Ще живе в печері. Пройди бос-файт, щоб дізнатися, хто він насправді.</p>'}${S.values.length?`<h3 style="margin-top:18px">Твої зорі</h3><div class="chips">${S.values.map(v=>`<span class="chip sel">${esc(v)}</span>`).join('')}</div>`:''}</div>`;
+}
+$('#wipe').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure){S=fresh();save();drawAll();b.textContent='Стерти прогрес';delete b.dataset.sure;toast('Острів почав нову ніч')}else{b.dataset.sure=1;b.textContent='Точно? Натисни ще раз';setTimeout(()=>{delete b.dataset.sure;b.textContent='Стерти прогрес'},4000)}});
+
+/* ---------- overlay ---------- */
+const ov=$('#ov'),stage=$('#stage');let lastFocus=null;
+const GAMES={critic,fish,boats,weather,path,tower,pearl,pet,ferry,sky,ff};
+function open(id){
+ const p=PLACES.find(x=>x.id===id);lastFocus=document.activeElement;
+ $('#ovt').textContent=p.n;$('#ovs').textContent=p.t;
+ stage.onclick=stage.oninput=stage.onchange=stage._key=null;stage.innerHTML='';clearInterval(tick);cancelAnimationFrame(raf);
+ ov.hidden=false;document.body.style.overflow='hidden';
+ GAMES[id](stage);$('.sheet').scrollTop=0;$('#ovx').focus();
+}
+function close(){ov.hidden=true;document.body.style.overflow='';clearInterval(tick);cancelAnimationFrame(raf);try{speechSynthesis.cancel()}catch(e){}lastFocus?.focus?.()}
+$('#ovx').addEventListener('click',close);
+ov.addEventListener('click',e=>{if(e.target===ov)close()});
+addEventListener('keydown',e=>{if(ov.hidden)return;if(e.key==='Escape')return close();if(stage._key&&!/INPUT|TEXTAREA/.test(e.target.tagName))stage._key(e)});
+const act=(el,fn)=>{el.onclick=e=>{const b=e.target.closest('[data-a]');if(b)fn(b.dataset.a,b)}};
+const top0=()=>{$('.sheet').scrollTop=0};
+const endRow=`<div class="row"><button class="btn pri" data-a="again">Ще раз</button><button class="btn" data-a="home">На острів</button></div>`;
+
+$('#sos').addEventListener('click',()=>{
+ lastFocus=document.activeElement;$('#ovt').textContent='Якщо зовсім важко';$('#ovs').textContent='Ти не мусиш справлятися наодинці';
+ stage.onclick=stage.oninput=stage.onchange=stage._key=null;clearInterval(tick);
+ stage.innerHTML=`<div class="help"><p>Ця гра — тренажер технік, які використовують психотерапевти. Вона може трохи полегшити, але не замінює живу людину. Якщо погано довго або з’являються думки про те, щоб собі зашкодити, — звернись по допомогу. Це не слабкість, це дорослий крок.</p>
+ <ul>
+ <li><b class="num">7333</b><br>Lifeline Ukraine — безкоштовна цілодобова лінія психологічної підтримки й запобігання суїцидам (з мобільного). <a href="https://lifelineukraine.com" target="_blank" rel="noopener">lifelineukraine.com</a></li>
+ <li><b class="num">112</b><br>Екстрені служби, якщо є небезпека для життя. Працює в Україні та більшості країн Європи.</li>
+ <li>Можна просто написати одній людині: «Мені зараз дуже важко. Можеш побути на зв’язку?» Цього достатньо.</li>
+ </ul>
+ <p class="small">Якщо накриває прямо зараз — спробуй Ліхтарну стежку: вона повертає увагу в «тут і зараз».</p>
+ <div class="row"><button class="btn pri" data-a="p">На Ліхтарну стежку</button><button class="btn" data-a="h">Закрити</button></div></div>`;
+ act(stage,a=>a==='p'?open('path'):close());
+ ov.hidden=false;document.body.style.overflow='hidden';$('#ovx').focus();
+});
+
+/* ---------- 1. critic boss ---------- */
+function critic(el){
+ let hp=100,q=shuffle(CRIT),i=0,opts=shuffle(q[0].o),last=null,phase='fight',fx='',name='';
+ const draw=()=>{
+  if(phase==='fight'){
+   el.innerHTML=`<div class="arena"><div class="boss ${fx}" style="--s:${(.62+Math.max(hp,0)/260).toFixed(2)}">${BOSS}</div>
+   <div class="hp"><span style="width:${Math.max(0,Math.min(100,hp))}%"></span></div><div class="small">Сила Критика: ${Math.max(0,Math.round(hp))}</div>
+   <p class="say">${esc(q[i%q.length].t)}</p></div>
+   ${last?`<p class="fb ${last[2]}">${last[1]}</p>`:`<p class="small" style="margin-top:12px">Обери відповідь. Тут не перемагають силою — тут перемагають інакше.</p>`}
+   <div class="opts">${opts.map((o,j)=>`<button class="opt" data-a="${j}">${esc(o[0])}</button>`).join('')}</div>`;
+  }else if(phase==='turn'){
+   el.innerHTML=`<div class="arena"><div class="boss" style="--s:.8">${CUTE}</div>
+   <p class="say">Ох… Я не монстр. Я — частина тебе, яка страшенно боїться, що тобі зроблять боляче. Я думав: якщо насварю першим, світ уже не вдарить сильніше.</p></div>
+   <p style="margin-top:14px">У терапії це називають «захисною частиною» (IFS). Критика не треба знищувати: йому треба показати, що ти вже вмієш дбати про себе по-іншому.</p>
+   <label for="cn">Дай йому ім’я — так його легше впізнавати</label>
+   <input id="cn" maxlength="24" placeholder="наприклад, Бурчик" value="${esc(name)}">
+   <div class="row"><button class="btn pri" data-a="name">Подружитися</button></div>`;
+  }else{
+   el.innerHTML=`<div class="arena"><div class="boss" style="--s:.7">${CUTE}</div><p class="say">Дякую, що побачили мене.</p></div>
+   <div class="why" style="margin-top:14px"><b>Твоя нова фраза:</b> коли в голові знову зазвучить знайомий голос, скажи — «Привіт, ${esc(name)}. Я тебе чую. Дякую, далі я розберуся».<br><br>Це не про те, щоб він замовк назавжди. Це про те, що тепер ти знаєш його в обличчя — і він більше не говорить від твого імені.</div>${endRow}`;
+  }
+ };
+ act(el,a=>{
+  if(a==='home')return close();
+  if(a==='again')return critic(el);
+  if(a==='name'){name=($('#cn').value||'').trim()||'Бурчик';S.critic=name;phase='end';gain(3,'Критика приручено');draw();top0();return}
+  const k=opts[+a][1],f=FX[k];hp+=f[0];last=f;fx=f[3];
+  if(hp<=0){phase='turn';draw();top0();return}
+  i++;opts=shuffle(q[i%q.length].o);draw();
+ });
+ el.oninput=e=>{if(e.target.id==='cn')name=e.target.value};
+ draw();
+}
+
+/* ---------- 2. fish / thought record ---------- */
+function fish(el){
+ const st={step:0,t:'',pre:-1,b0:80,sp:[],a1:'',a2:'',a3:'',nt:'',b1:50};
+ const pre=()=>st.pre>=0&&PRE[st.pre].t===st.t?PRE[st.pre].s:[];
+ const draw=()=>{
+  const s=st.step;
+  if(s===0)el.innerHTML=`<p>Думки, що тягнуть на дно, часто належать до кількох відомих «порід». Злови свою — і подивимось, що це за риба.</p>
+   <div class="pond">${PRE.map((p,j)=>`<button class="fishb ${st.pre===j?'sel':''}" data-a="p${j}" style="--d:${(j*.7).toFixed(1)}s">${FISH('#0c4653',26)}${esc(p.t)}</button>`).join('')}</div>
+   <label for="ft">Або напиши свою думку</label><textarea id="ft" rows="2" placeholder="Що крутиться в голові?">${esc(st.t)}</textarea>
+   <label for="fb0">Наскільки ти в неї віриш зараз: <b id="fb0v">${st.b0}%</b></label><input type="range" id="fb0" min="0" max="100" step="5" value="${st.b0}">
+   <div class="row"><button class="btn pri" data-a="next">Закинути вудку</button></div><p class="small" id="ferr"></p>`;
+  if(s===1){const h=pre().map(k=>SPEC.find(x=>x.k===k).n);
+   el.innerHTML=`<p class="say" style="text-align:left;margin:0 0 14px">${esc(st.t)}</p>
+   ${h.length?`<div class="hint">Схоже, тут водиться: ${h.join(', ')}</div>`:''}
+   <p>Яка це порода? Можна обрати кілька.</p>
+   <div class="species">${SPEC.map(x=>`<button class="sp ${st.sp.includes(x.k)?'sel':''}" data-a="s${x.k}">${FISH(x.c)}<span><b>${x.n}</b><em>${x.d}</em><small>${x.q}</small></span></button>`).join('')}</div>
+   <div class="row"><button class="btn pri" data-a="next">Далі</button><button class="btn gh" data-a="back">Назад</button></div>`}
+  if(s===2)el.innerHTML=`<p class="say" style="text-align:left;margin:0 0 6px">${esc(st.t)}</p>
+   <p class="small">Три питання слідчого. Відповідай коротко — можна кількома словами.</p>
+   <label for="a1">Які факти ЗА цю думку? Саме факти, не відчуття.</label><textarea id="a1" rows="2">${esc(st.a1)}</textarea>
+   <label for="a2">Які факти ПРОТИ? Що ця думка ігнорує?</label><textarea id="a2" rows="2">${esc(st.a2)}</textarea>
+   <label for="a3">Уяви, що так думає твій найкращий друг. Що він заслуговує почути?</label><textarea id="a3" rows="2">${esc(st.a3)}</textarea>
+   <div class="row"><button class="btn pri" data-a="next">Далі</button><button class="btn gh" data-a="back">Назад</button></div>`;
+  if(s===3){const hs=(st.sp.length?st.sp:pre()).map(k=>SPEC.find(x=>x.k===k).h);
+   el.innerHTML=`<p>Тепер — нова думка. Не рожева й не «все буде чудово», а чесніша і справедливіша.</p>
+   ${hs.length?`<p class="small">Підказки, з чого почати:</p><div class="chips">${hs.map((h,j)=>`<button class="chip" data-a="h${j}">${esc(h)}</button>`).join('')}</div>`:''}
+   <label for="nt">Збалансована думка</label><textarea id="nt" rows="3">${esc(st.nt)}</textarea>
+   <label for="fb1">А наскільки тепер віриш у стару думку: <b id="fb1v">${st.b1}%</b></label><input type="range" id="fb1" min="0" max="100" step="5" value="${st.b1}">
+   <div class="row"><button class="btn pri" data-a="next">Випустити рибку</button><button class="btn gh" data-a="back">Назад</button></div><p class="small" id="ferr"></p>`;
+   el._hs=hs}
+  if(s===4)el.innerHTML=`<div class="gold">${FISH('#ffd36e',160)}<p>${esc(st.nt)}</p></div>
+   <div class="bars"><div><span>Було</span><i style="width:${st.b0}%"></i><b>${st.b0}%</b></div><div class="n"><span>Стало</span><i style="width:${Math.max(st.b1,1)}%"></i><b>${st.b1}%</b></div></div>
+   <div class="why">${st.b0>st.b1?`Мінус ${st.b0-st.b1}% віри — без жодного «просто не думай про це». Ти не прогнав думку, ти її перевірив.`:'Навіть якщо віра не впала — ти подивився на думку збоку, а не зсередини. Це вже навичка, і вона росте з повторами.'} Рибка тепер живе в акваріумі у скрині.</div>${endRow}`;
+ };
+ act(el,(a)=>{
+  if(a==='home')return close();
+  if(a==='again')return fish(el);
+  if(a==='back'){st.step--;draw();top0();return}
+  if(a[0]==='p'&&st.step===0){st.pre=+a.slice(1);st.t=PRE[st.pre].t;draw();return}
+  if(a[0]==='s'&&st.step===1){const k=a.slice(1);st.sp=st.sp.includes(k)?st.sp.filter(x=>x!==k):[...st.sp,k];draw();return}
+  if(a[0]==='h'&&st.step===3){st.nt=(st.nt?st.nt+' ':'')+el._hs[+a.slice(1)];draw();const n=$('#nt');n.focus();n.setSelectionRange(n.value.length,n.value.length);return}
+  if(a==='next'){
+   if(st.step===0&&!st.t.trim()){$('#ferr').textContent='Спершу злови думку — обери рибку або напиши свою.';return}
+   if(st.step===3){if(!st.nt.trim()){$('#ferr').textContent='Напиши хоч одне речення нової думки.';return}
+    S.fish.unshift({t:st.t.trim(),nt:st.nt.trim(),b0:st.b0,b1:st.b1,d:today()});S.fish=S.fish.slice(0,30);st.step=4;gain(2,'думку переписано');draw();top0();return}
+   st.step++;draw();top0();
+  }
+ });
+ el.oninput=e=>{const t=e.target;
+  if(t.id==='ft')st.t=t.value;
+  if(t.id==='fb0'){st.b0=+t.value;$('#fb0v').textContent=t.value+'%'}
+  if(t.id==='fb1'){st.b1=+t.value;$('#fb1v').textContent=t.value+'%'}
+  if(['a1','a2','a3','nt'].includes(t.id))st[t.id]=t.value;
+ };
+ draw();
+}
+
+/* ---------- 3. paper boats / defusion ---------- */
+function boats(el){
+ const st={step:0,t:'',s0:7,s1:7,tr:[]};
+ const word=()=>(st.t.match(/[\p{L}’'-]{3,}/gu)||['думка']).sort((a,b)=>b.length-a.length)[0];
+ const shown=()=>st.tr.includes('notice')?`Я помічаю, що в мене з’явилася думка: «${st.t}»`:st.t;
+ const speak=()=>{try{const u=new SpeechSynthesisUtterance(shown());u.lang='uk-UA';u.pitch=2;u.rate=1.5;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+ const draw=()=>{
+  if(st.step===0)el.innerHTML=`<p>Деякі думки липнуть, як жуйка. Сперечатися з ними — ще сильніше вляпатися. Тут ми робимо інакше: не боремося з думкою, а змінюємо твої стосунки з нею.</p>
+   <label for="bt">Яка думка липне?</label><textarea id="bt" rows="2" placeholder="наприклад: я все роблю не так">${esc(st.t)}</textarea>
+   <label for="bs0">Наскільки вона чіпляє зараз: <b id="bs0v">${st.s0}/10</b></label><input type="range" id="bs0" min="0" max="10" value="${st.s0}">
+   <div class="row"><button class="btn pri" data-a="next">Скласти з неї папірець</button></div><p class="small" id="berr"></p>`;
+  if(st.step===1){const c=['thc',...st.tr.filter(k=>k!=='notice'&&k!=='fast')].join(' ');
+   el.innerHTML=`<div class="${c}">${esc(shown())}</div>
+   ${st.tr.includes('fast')?`<div class="reps">${Array.from({length:30},(_,j)=>`<span style="animation-delay:${(j*0.45*Math.pow(.93,j)).toFixed(2)}s">${esc(word())}</span>`).join('')}</div>`:''}
+   <p style="margin-top:16px">Застосуй трюки — можна всі по черзі:</p>
+   <div class="chips">${TRICK.map(x=>`<button class="chip ${st.tr.includes(x.k)?'sel':''}" data-a="t${x.k}">${x.n}</button>`).join('')}</div>
+   ${st.tr.length?`<div class="why">${TRICK.find(x=>x.k===st.tr[st.tr.length-1]).w}${st.tr.includes('fast')&&st.tr[st.tr.length-1]==='fast'?` Скажи вголос «${esc(word())}» швидко, разом із екраном.`:''}</div>`:''}
+   <div class="row"><button class="btn pri" data-a="next">Пустити човником</button><button class="btn gh" data-a="back">Назад</button></div>`}
+  if(st.step===2)el.innerHTML=`<div class="sail"><span class="moon"></span>${BOAT(st.t)}</div>
+   <p>Човник пливе. Думка не зникла — і не мусить. Вона просто більше не за кермом.</p>
+   <label for="bs1">Наскільки вона чіпляє тепер: <b id="bs1v">${st.s1}/10</b></label><input type="range" id="bs1" min="0" max="10" value="${st.s1}">
+   <div class="row"><button class="btn pri" data-a="next">Готово</button></div>`;
+  if(st.step===3)el.innerHTML=`<div class="bars"><div><span>Чіпляла</span><i style="width:${st.s0*10}%"></i><b>${st.s0}/10</b></div><div class="n"><span>Тепер</span><i style="width:${Math.max(st.s1*10,1)}%"></i><b>${st.s1}/10</b></div></div>
+   <div class="why">Це навичка з ACT — когнітивна дефузія. Вона не робить думки неправдивими, вона нагадує: думка — це слова в голові, а не наказ і не факт. Коли ця думка повернеться, просто скажи собі: «О, знову цей човник».</div>${endRow}`;
+ };
+ act(el,a=>{
+  if(a==='home')return close();
+  if(a==='again')return boats(el);
+  if(a==='back'){st.step--;draw();return}
+  if(a[0]==='t'){const k=a.slice(1);st.tr=st.tr.includes(k)?st.tr.filter(x=>x!==k):[...st.tr,k];if(k==='toon'&&st.tr.includes('toon'))speak();draw();return}
+  if(a==='next'){
+   if(st.step===0&&!st.t.trim()){$('#berr').textContent='Напиши думку — хоч кілька слів.';return}
+   if(st.step===1)st.s1=Math.max(0,st.s0-2);
+   if(st.step===2){gain(1,'човник відпущено')}
+   st.step++;draw();top0();
+  }
+ });
+ el.oninput=e=>{const t=e.target;
+  if(t.id==='bt')st.t=t.value;
+  if(t.id==='bs0'){st.s0=+t.value;$('#bs0v').textContent=t.value+'/10'}
+  if(t.id==='bs1'){st.s1=+t.value;$('#bs1v').textContent=t.value+'/10'}
+ };
+ draw();
+}
+
+/* ---------- 4. weather station ---------- */
+function weather(el){
+ const st={step:0,w:null,e:'',i:5,b:[]};
+ const draw=()=>{
+  if(st.step===0)el.innerHTML=`<p>«Погано» — це не емоція, це цілий клімат. Люди, які розрізняють свої почуття точніше, краще з ними справляються — це називають емоційною гранулярністю. Яка в тебе зараз погода всередині?</p>
+   <div class="wx">${WX.map(w=>`<button class="wxb" data-a="w${w.k}">${ico(w.k)}<b>${w.n}</b><small>${w.s}</small></button>`).join('')}</div>`;
+  if(st.step===1){const w=st.w;
+   el.innerHTML=`<div class="row" style="margin:0 0 12px">${ico(w.k).replace('<svg','<svg width="48" height="48"')}<h3>${w.n}</h3></div>
+   <p>Тепер точніше. Яке слово найближче?</p>
+   <div class="chips">${w.e.map(x=>`<button class="chip ${st.e===x?'sel':''}" data-a="e${x}">${x}</button>`).join('')}</div>
+   <label for="wi">Сила: <b id="wiv">${st.i}/10</b></label><input type="range" id="wi" min="1" max="10" value="${st.i}">
+   <p style="margin:6px 0 8px;font-weight:600">Де це відчувається в тілі?</p>
+   <div class="chips">${BODY.map(x=>`<button class="chip ${st.b.includes(x)?'sel':''}" data-a="b${x}">${x}</button>`).join('')}</div>
+   <div class="row"><button class="btn pri" data-a="next">Скласти прогноз</button><button class="btn gh" data-a="back">Назад</button></div><p class="small" id="werr"></p>`}
+  if(st.step===2){const w=st.w,p=PLACES.find(x=>x.id===w.go);
+   el.innerHTML=`<div class="fore">${ico(w.k)}<div><h3>Прогноз: ${esc(st.e)}, ${st.i}/10</h3><p>${w.m}</p></div></div>
+   ${st.b.length&&!st.b.includes('Не відчуваю ніде')?`<p class="small" style="margin-top:12px">Відчувається: ${st.b.join(', ').toLowerCase()}. Назвати місце в тілі — вже трохи знизити гучність: увага переходить із «чому» в «що саме».</p>`:''}
+   <div class="why"><b>Що допомагає при такій погоді:</b> ${w.a}</div>
+   ${st.i>=8?`<p class="fb bad">${st.i}/10 — це дуже сильно. Почни з Ліхтарної стежки, а якщо зовсім важко — кнопка вгорі сторінки.</p>`:''}
+   <div class="row"><button class="btn pri" data-a="go">${p.n} →</button><button class="btn" data-a="home">На острів</button></div>`}
+ };
+ act(el,a=>{
+  if(a==='home')return close();
+  if(a==='go')return open(st.w.go);
+  if(a==='back'){st.step--;draw();return}
+  if(a[0]==='w'&&st.step===0){st.w=WX.find(x=>x.k===a.slice(1));st.e='';st.step=1;draw();top0();return}
+  if(a[0]==='e'){st.e=a.slice(1);draw();return}
+  if(a[0]==='b'){const k=a.slice(1);st.b=st.b.includes(k)?st.b.filter(x=>x!==k):[...st.b,k];draw();return}
+  if(a==='next'){if(!st.e){$('#werr').textContent='Обери слово, яке найближче.';return}
+   S.weather.unshift({k:st.w.k,e:st.e,i:st.i,d:today()});S.weather=S.weather.slice(0,40);st.step=2;gain(1,'прогноз складено');draw();top0()}
+ });
+ el.oninput=e=>{if(e.target.id==='wi'){st.i=+e.target.value;$('#wiv').textContent=st.i+'/10'}};
+ draw();
+}
+
+/* ---------- 5. lantern path / grounding ---------- */
+function path(el){
+ const st={step:0,s0:7,s1:null,list:shuffle(MIS).slice(0,5),i:0,c:0,left:0,run:false};
+ const lanes=()=>`<div class="lanes">${st.list.map((_,j)=>`<i class="${j<st.i?'on':''}"></i>`).join('')}</div>`;
+ const next=()=>{clearInterval(tick);st.i++;st.c=0;st.run=false;if(st.i>=st.list.length){st.step=2;st.s1=Math.max(0,st.s0-3)}draw();top0()};
+ const draw=()=>{
+  if(st.step===0)el.innerHTML=`<p>Коли накриває, мозок живе в тривожному «а раптом». Стежка повертає його в «тут і зараз» — через відчуття, рахунок і тіло. П’ять місій, п’ять ліхтарів.</p>
+   <label for="ps0">Наскільки сильно накрило зараз: <b id="ps0v">${st.s0}/10</b></label><input type="range" id="ps0" min="0" max="10" value="${st.s0}">
+   <div class="row"><button class="btn pri" data-a="start">Запалити перший ліхтар</button></div>`;
+  if(st.step===1){const m=st.list[st.i];let body='';
+   if(m.k==='tap')body=`<button class="tapb" data-a="tap" aria-label="Ще одна">${st.c}</button><div class="dots">${Array.from({length:m.n},(_,j)=>`<i class="${j<st.c?'on':''}"></i>`).join('')}</div>`;
+   if(m.k==='timer')body=st.run?`<div class="clock" id="clk">${st.left}</div>`:`<button class="btn pri" data-a="go">Почати · ${m.n} с</button>`;
+   if(m.k==='seven')body=`<div class="sev">${[1,2,3,4,5].map(j=>`<input id="sv${j}" inputmode="numeric" aria-label="Число ${j}" placeholder="?">`).join('')}</div><p class="small" id="svm" style="margin-top:8px">100 − 7 = ?</p>`;
+   if(m.k==='text')body=`<textarea id="ptx" rows="3" placeholder="Це дивний об’єкт, який…"></textarea><div class="row" style="justify-content:center"><button class="btn pri" data-a="done">Описано</button></div>`;
+   if(m.k==='num')body=`<input id="pnum" inputmode="numeric" style="max-width:160px;text-align:center" placeholder="Кутів"><div class="row" style="justify-content:center"><button class="btn pri" data-a="done">Пораховано</button></div>`;
+   el.innerHTML=`${lanes()}<div class="mis"><p class="small">Місія ${st.i+1} з ${st.list.length}</p><p class="t">${m.t}</p>${body}</div><div class="row"><button class="btn gh" data-a="skip">Пропустити місію</button></div>`}
+  if(st.step===2)el.innerHTML=`${lanes()}<p>Усі ліхтарі горять. А тепер чесно:</p>
+   <label for="ps1">Наскільки сильно зараз: <b id="ps1v">${st.s1}/10</b></label><input type="range" id="ps1" min="0" max="10" value="${st.s1}">
+   <div class="row"><button class="btn pri" data-a="fin">Завершити стежку</button></div>`;
+  if(st.step===3)el.innerHTML=`${lanes()}<div class="bars"><div><span>На старті</span><i style="width:${st.s0*10}%"></i><b>${st.s0}/10</b></div><div class="n"><span>Зараз</span><i style="width:${Math.max(st.s1*10,1)}%"></i><b>${st.s1}/10</b></div></div>
+   <div class="why">Заземлення працює, бо мозок не може повністю тримати і паніку, і рахунок назад по 7. Що більше відчуттів і завдань — то менше місця для бурі. ${st.s1>=7?'Якщо досі сильно — пройди стежку ще раз або подивись, хто може бути поруч (кнопка вгорі).':''}</div>${endRow}`;
+ };
+ act(el,a=>{
+  if(a==='home')return close();
+  if(a==='again')return path(el);
+  if(a==='start'){st.step=1;draw();return}
+  if(a==='skip'||a==='done')return next();
+  if(a==='tap'){st.c++;if(st.c>=st.list[st.i].n){draw();setTimeout(next,350)}else draw();return}
+  if(a==='go'){st.run=true;st.left=st.list[st.i].n;draw();clearInterval(tick);tick=setInterval(()=>{st.left--;const c=$('#clk');if(c)c.textContent=st.left;if(st.left<=0){if(c)c.textContent='✓';clearInterval(tick);setTimeout(next,600)}},1000);return}
+  if(a==='fin'){st.step=3;gain(2,'стежку пройдено');draw();top0()}
+ });
+ el.oninput=e=>{const t=e.target;
+  if(t.id==='ps0'){st.s0=+t.value;$('#ps0v').textContent=t.value+'/10'}
+  if(t.id==='ps1'){st.s1=+t.value;$('#ps1v').textContent=t.value+'/10'}
+  if(t.id.startsWith('sv')){const j=+t.id.slice(2),want=100-7*j,v=t.value.trim();t.className=v===''?'':(+v===want?'ok':'no');
+   if(+v===want){const n=$('#sv'+(j+1));if(n)n.focus();$('#svm').textContent=j<5?`${want} − 7 = ?`:'Готово!';if(j===5)setTimeout(next,600)}}
+ };
+ draw();
+}
+
+/* ---------- 6. lighthouse / values ---------- */
+function tower(el){
+ const st={step:0,v:S.values.slice(0,3),pick:null,own:''};
+ const draw=()=>{
+  if(st.step===0)el.innerHTML=`<p>Цінності — не цілі. Їх не можна «досягти й закрити»: за ними йдуть, як корабель іде за світлом маяка. Коли нема сил і сенсу, найкраще працює крихітний крок у бік того, що для тебе важливо.</p>
+   <p style="font-weight:700">Обери до трьох зір, які для тебе світять найяскравіше:</p>
+   <div class="vals chips">${VAL.map(v=>`<button class="chip ${st.v.includes(v[0])?'sel':''}" data-a="v${v[0]}">${v[0]}</button>`).join('')}</div>
+   <div class="row"><button class="btn pri" data-a="next">Навести промінь</button><span class="small">${st.v.length}/3</span></div><p class="small" id="terr"></p>`;
+  if(st.step===1)el.innerHTML=`<p>Обери один квест на сьогодні. Він має бути таким маленьким, щоб відмовитись було аж смішно.</p>
+   ${st.v.map(n=>{const v=VAL.find(x=>x[0]===n);return `<div class="beam"><h3>${n}</h3>${v[1].map((q,j)=>`<button class="opt" data-a="q${n}|${j}">${esc(q)}</button>`).join('')}</div>`}).join('')}
+   <label for="town">Або свій квест</label><input id="town" maxlength="120" placeholder="Мій крихітний крок…" value="${esc(st.own)}">
+   <div class="row"><button class="btn" data-a="own">Взяти свій</button><button class="btn gh" data-a="back">Назад</button></div><p class="small" id="terr"></p>`;
+  if(st.step===2)el.innerHTML=`<div class="fore">${PICO.tower.replace('<svg','<svg width="96" height="96"')}<div><h3>Квест прийнято</h3><p>${esc(st.pick.t)}</p></div></div>
+   <div class="why">Це поведінкова активація — один із найдосліджуваніших методів при пригніченому стані: настрій іде слідом за дією, а не навпаки. Квест тепер висить на головному екрані. Виконаєш — натисни «Виконано», і маяк засвітить яскравіше.</div>
+   <div class="row"><button class="btn pri" data-a="home">На острів</button></div>`;
+ };
+ act(el,a=>{
+  if(a==='home')return close();
+  if(a==='back'){st.step--;draw();return}
+  if(a[0]==='v'){const k=a.slice(1);if(st.v.includes(k))st.v=st.v.filter(x=>x!==k);else if(st.v.length<3)st.v=[...st.v,k];else{$('#terr').textContent='Максимум три — зорі ж мають світити, а не сліпити.';return}draw();return}
+  if(a==='next'){if(!st.v.length){$('#terr').textContent='Обери хоча б одну зорю.';return}st.step=1;draw();top0();return}
+  const take=(v,t)=>{S.values=st.v.slice();st.pick={v,t,done:false};S.quest=st.pick;st.step=2;gain(1,'маяк знайшов напрямок');draw();top0()};
+  if(a[0]==='q'){const [n,j]=a.slice(1).split('|');return take(n,VAL.find(x=>x[0]===n)[1][+j])}
+  if(a==='own'){const t=st.own.trim();if(!t){$('#terr').textContent='Напиши свій квест або обери з тих, що вище.';return}take(st.v.join(' · '),t)}
+ });
+ el.oninput=e=>{if(e.target.id==='town')st.own=e.target.value};
+ draw();
+}
+
+/* ---------- 7. pearl bay quiz ---------- */
+const CBTQ=[
+ ['Що означає КПТ?',['Когнітивно-поведінкова терапія','Комплексна позитивна терапія','Клінічна психоаналітична терапія','Контрольоване поведінкове тренування'],'«Когнітивна» — про думки, «поведінкова» — про дії. Обидві впливають на емоції, тому працюють з обома.'],
+ ['Хто вважається засновником когнітивної терапії?',['Аарон Бек','Зигмунд Фрейд','Карл Юнг','Іван Павлов'],'Аарон Бек створив її в 1960-х, працюючи з депресією. Майже одночасно Альберт Елліс розробив схожий підхід — REBT.'],
+ ['У моделі ABC що означає «B»?',['Думки й переконання про подію (Beliefs)','Поведінка (Behavior)','Тіло (Body)','Минуле (Background)'],'A — подія, B — думка про неї, C — наслідки: емоції й дії. Почуття запускає не сама подія, а те, як ми її тлумачимо.'],
+ ['Когнітивний трикутник поєднує…',['Думки, емоції та поведінку','Минуле, теперішнє і майбутнє','Сон, їжу і спорт','Терапевта, клієнта і сім’ю'],'Зміни один кут — і зсуваються інші. Тому інколи легше почати з дії, ніж чекати, поки зміниться настрій.'],
+ ['Автоматичні думки — це…',['Швидкі мимовільні думки у відповідь на ситуацію','Думки, які ми довго обмірковуємо','Афірмації, які повторюють зранку','Думки уві сні'],'Вони спливають за долю секунди й здаються правдою. Навичка КПТ — помітити їх і перевірити.'],
+ ['«Тест провалено. Значить, я — невдаха». Яке це викривлення?',['Навішування ярликів','Читання думок','Знецінення позитивного','Емоційне міркування'],'Один вчинок перетворюється на вирок усій особистості. Чесніше: «Цей тест не вийшов» — і все, без вироку.'],
+ ['«Мені не відповіли — точно зляться на мене». Яке це викривлення?',['Читання думок','Катастрофізація','Твердження «мушу»','Персоналізація'],'Ти «знаєш» чужі думки без доказів. Інші пояснення: зайняті, сплять, телефон сів.'],
+ ['«Якщо я схиблю на співбесіді, моє життя зруйноване». Яке це викривлення?',['Катастрофізація','Навішування ярликів','Знецінення позитивного','Читання думок'],'Найгірший сценарій видається єдиним. Протиотрута — декатастрофізація: найгірше, найкраще і найімовірніше.'],
+ ['«Похвалили? Це просто пощастило». Яке це викривлення?',['Знецінення позитивного','Все або нічого','Катастрофізація','Емоційне міркування'],'Хороше «не рахується», погане рахується завжди. Так самооцінка не має шансу вирости.'],
+ ['«Я почуваюся нікчемою, отже, я нікчема». Яке це викривлення?',['Емоційне міркування','Надузагальнення','Читання думок','Персоналізація'],'Почуття реальні, але це не докази. Відчуття «я нікчема» — це відчуття, а не факт.'],
+ ['«Я завжди все псую». Яке це викривлення?',['Надузагальнення','Катастрофізація','Персоналізація','Читання думок'],'Слова «завжди», «ніколи», «всі» — маркери надузагальнення. Один випадок стає законом.'],
+ ['«Якщо робота не ідеальна — вона провальна». Яке це викривлення?',['Все або нічого','Твердження «мушу»','Ярлики','Знецінення позитивного'],'Чорно-біле мислення не бачить сірої зони, а в ній живе майже все життя.'],
+ ['«Я мушу завжди всім подобатися». Яке це викривлення?',['Твердження «мушу» / «повинен»','Читання думок','Катастрофізація','Надузагальнення'],'Жорсткі правила породжують провину й тиск. Заміна: «Було б приємно, але це не обов’язково».'],
+ ['«Подруга сумна — це через мене». Яке це викривлення?',['Персоналізація','Ярлики','Все або нічого','Знецінення позитивного'],'Ти береш на себе відповідальність за те, що від тебе не залежить. У людей є власні причини.'],
+ ['Поведінковий експеримент — це…',['Перевірка своєї думки на практиці','Спостереження за чужою поведінкою','Випробування нових ліків','Тест на IQ'],'Наприклад: «Якщо я спитаю на парі, з мене посміються» → спитати й подивитися, що станеться насправді.'],
+ ['Що таке експозиція в КПТ?',['Поступове контрольоване зіткнення зі страшним','Повне уникнення тригерів','Розповідь про дитинство','Гіпноз'],'Крок за кроком, від легкого до складного. Мозок отримує докази, що безпечно, і тривога згасає.'],
+ ['Чому уникання з часом посилює тривогу?',['Мозок так і не дізнається, що ситуація безпечна','Бо воно втомлює м’язи','Бо знижує рівень цукру','Воно не посилює тривогу'],'Уникнення дає полегшення зараз, але закріплює висновок «це небезпечно» на потім.'],
+ ['Що з цього — «безпекова поведінка»?',['Весь час дивитися в телефон на вечірці, щоб ні з ким не говорити','Пристебнути пасок у машині','Пити воду в спеку','Сходити до лікаря'],'Вона рятує від тривоги на хвилину, але не дає перевірити, що й без неї все гаразд.'],
+ ['Що зазвичай записують у щоденник думок?',['Ситуацію, думку, емоцію, докази та нову думку','Список справ на день','Сни','Оцінки за навчання'],'Саме це ти робиш на Пірсі думок — це класичний thought record.'],
+ ['Поведінкова активація при депресії — це…',['Планування приємних і значущих дій, навіть без мотивації','Чекати, поки з’явиться натхнення','Більше спати','Медитувати по 2 години'],'Мотивація приходить після дії, а не до неї. Тому Маяк дає крихітні квести.'],
+ ['Декатастрофізація — це коли питаєш себе…',['Що найгірше, найкраще й найімовірніше може статися?','Чому зі мною завжди так?','Хто в цьому винен?','Як уникнути цього назавжди?'],'Три сценарії замість одного жахливого — і мозок бачить, що найгірший далеко не єдиний.'],
+ ['Скільки сесій зазвичай триває КПТ при легкій або помірній тривозі чи депресії?',['Приблизно 6–20','Одна','Дві','П’ять років щотижня'],'КПТ — короткотривалий підхід із чіткими цілями. Точна кількість залежить від людини й запиту.'],
+ ['Домашні завдання в КПТ — це…',['Практика навичок між сесіями','Покарання за пропуски','Необов’язкова бюрократія','Тести на оцінку'],'Сесія — це тренування, а життя між сесіями — гра. Саме там і відбувається більшість змін.'],
+ ['Глибинні переконання (core beliefs) — це…',['Глибокі уявлення про себе, людей і світ, сформовані досвідом','Політичні погляди','Плани на тиждень','Улюблені цитати'],'Наприклад, «мене неможливо любити» чи «світ небезпечний». Вони живлять автоматичні думки.'],
+ ['Сократичний діалог у терапії — це…',['Питання, які допомагають тобі самому дійти до відповіді','Терапевт пояснює, як правильно','Дебати з терапевтом','Читання Платона'],'Висновок, до якого дійшов сам, переконує набагато сильніше, ніж чужа порада.'],
+ ['Що з цього НЕ є когнітивним викривленням?',['«Мені зараз сумно»','«Я завжди все псую»','«Всі вважають мене дивним»','«Не ідеально — значить провал»'],'Назвати емоцію — це опис, а не викривлення. Навпаки, це корисна навичка.'],
+ ['Навіщо в КПТ оцінювати емоції за шкалою 0–100?',['Щоб помічати зміни й бачити прогрес','Щоб поставити діагноз','Щоб змагатися з іншими','Це ні для чого'],'«Стало трохи легше» важко помітити. «Було 80, стало 55» — видно одразу.'],
+ ['Майндфулнес у «третій хвилі» КПТ (ACT, DBT) — це…',['Помічати теперішнє без оцінювання','Думати лише про хороше','Не думати взагалі','Аналізувати минуле'],'Мета — не позбутися думок, а перестати з ними зливатися.'],
+ ['Що таке когнітивна дефузія з ACT?',['Дивитися на думку як на слова, а не як на правду чи наказ','Видалення неприємних спогадів','Суперечка з кожною думкою','Розмова з терапевтом про сни'],'Це те, що відбувається на Березі човників: «у мене є думка, що…» замість «я…».'],
+ ['Що означає «T» у техніці TIPP з DBT?',['Temperature — температура, холод','Talk — розмова','Tea — чай','Time — час'],'Холодна вода на обличчя запускає рефлекс, який сповільнює серце. Далі: Intense exercise, Paced breathing, Paired muscle relaxation.'],
+];
+const MED=[
+ ['shortness of breath','задишка'],['dizziness','запаморочення'],['nausea','нудота'],['rash','висип'],['sore throat','біль у горлі'],
+ ['fever','гарячка, висока температура'],['chills','озноб'],['fatigue','виснаження, сильна втома'],['headache','головний біль'],['cough','кашель'],
+ ['swelling','набряк'],['bruise','синець'],['sprain','розтягнення зв’язок'],['fracture','перелом'],['prescription','рецепт'],
+ ['side effect','побічний ефект'],['dosage','дозування'],['blood pressure','артеріальний тиск'],['heart rate','частота серцебиття'],['diagnosis','діагноз'],
+ ['treatment','лікування'],['recovery','одужання'],['anxiety disorder','тривожний розлад'],['insomnia','безсоння'],['panic attack','панічна атака'],
+ ['burnout','вигорання'],['relapse','рецидив, повернення хвороби'],['coping strategy','стратегія подолання (копінг)'],['referral','направлення до спеціаліста'],['appointment','запис на прийом'],
+ ['painkiller','знеболювальне'],['runny nose','нежить'],['itching','свербіж'],['vomiting','блювання'],['numbness','оніміння'],
+ ['wound','рана'],['stitches','шви'],['discharge','виписка з лікарні'],['outpatient','амбулаторний пацієнт'],['mood swings','перепади настрою'],
+ ['I feel lightheaded.','Мені паморочиться, наче зараз знепритомнію.',1],['It hurts when I swallow.','Мені боляче ковтати.',1],['Take two tablets twice a day.','Приймайте по дві таблетки двічі на день.',1],
+ ['Are you allergic to anything?','У вас є на щось алергія?',1],['How long have you had these symptoms?','Як довго у вас ці симптоми?',1],['Take it on an empty stomach.','Приймайте натщесерце.',1],
+ ['I’ve been feeling down lately.','Останнім часом у мене пригнічений настрій.',1],['Where does it hurt?','Де болить?',1],['I can’t sleep at night.','Я не можу спати вночі.',1],
+ ['Does it run in your family?','Це є у когось у вашій родині?',1],['I need a sick note.','Мені потрібна довідка про хворобу.',1],['The pain comes and goes.','Біль то з’являється, то зникає.',1],
+];
+const DECK={cbt:['Основи КПТ','Викривлення, техніки, як працює терапія'],med:['Medical English','Симптоми, ліки, фрази в лікаря'],mix:['Мікс','Усе впереміш — для азарту']};
+const RANK=[[0,'Юнга'],[60,'Шукач мушель'],[140,'Ловець перлин'],[230,'Капітан глибин'],[320,'Легенда бухти']];
+function pearl(el){
+ const L=()=>S.learn||(S.learn={});
+ const mkC=i=>{const c=CBTQ[i];return{id:'c'+i,q:c[0],right:c[1][0],opts:shuffle(c[1]),x:c[2]}};
+ const mkM=i=>{const m=MED[i],dir=Math.random()<.55,pool=shuffle(MED.filter((o,j)=>j!==i&&!!o[2]===!!m[2])).slice(0,3);
+  return dir?{id:'m'+i,q:`Що означає «${m[0]}»?`,right:m[1],opts:shuffle([m[1],...pool.map(o=>o[1])]),x:`${m[0]} — ${m[1]}`,say:m[0]}
+   :{id:'m'+i,q:`Як сказати англійською: «${m[1]}»?`,right:m[0],opts:shuffle([m[0],...pool.map(o=>o[0])]),x:`${m[1]} — ${m[0]}`,say:m[0],late:1}};
+ const pick=(n,len,pre)=>Array.from({length:len},(_,i)=>i).map(i=>[i,(L()[pre+i]||0)+Math.random()*1.6]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(a=>a[0]);
+ const build=d=>{let qs=d==='cbt'?pick(10,CBTQ.length,'c').map(mkC):d==='med'?pick(10,MED.length,'m').map(mkM):[...pick(5,CBTQ.length,'c').map(mkC),...pick(5,MED.length,'m').map(mkM)];return shuffle(qs)};
+ const st={step:0,deck:null,timed:true,qs:[],i:0,res:[],score:0,streak:0,maxs:0,ans:null,t0:0,newl:0};
+ const LIM=15000;
+ const speak=t=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+ const mult=()=>st.streak>=6?3:st.streak>=3?2:1;
+ const startTimer=()=>{clearInterval(tick);st.t0=Date.now();if(!st.timed)return;tick=setInterval(()=>{const left=1-(Date.now()-st.t0)/LIM,b=$('#tb');if(b)b.style.width=Math.max(0,left*100)+'%';if(left<=0){clearInterval(tick);answer(-1)}},100)};
+ const answer=j=>{if(st.ans!==null)return;clearInterval(tick);const q=st.qs[st.i],ok=j>=0&&q.opts[j]===q.right;st.ans=j;let pts=0;
+  if(ok){st.streak++;st.maxs=Math.max(st.maxs,st.streak);const sp=st.timed?Math.round(10*Math.max(0,1-(Date.now()-st.t0)/LIM)):0;pts=(10+sp)*mult();st.score+=pts;const b=L()[q.id]||0;L()[q.id]=b+1;if(b===1)st.newl++}
+  else{st.streak=0;L()[q.id]=0}
+  st.res.push({ok,q,pts});save();draw()};
+ const draw=()=>{
+  if(st.step===0){const B=S.best||{};
+   el.innerHTML=`<p>Гра, після якої не соромно: 10 питань — приблизно 3 хвилини, і кожна відповідь лишається в голові. Правильні відповіді — це перлини, серія правильних множить бали.</p>
+   <div class="decks">${Object.entries(DECK).map(([k,d])=>`<button class="deck" data-a="d${k}">${k==='med'?`<svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="14" fill="#0c4653"/><rect x="22" y="12" width="12" height="32" rx="3" fill="#f4efe6"/><rect x="12" y="22" width="32" height="12" rx="3" fill="#f4efe6"/><rect x="22" y="22" width="12" height="12" fill="#ff6b57"/></svg>`:k==='cbt'?PICO.fish:PICO.pearl}<b>${d[0]}</b><small>${d[1]}</small><small>Рекорд: ${B[k]||0}</small></button>`).join('')}</div>
+   <label class="tog"><input type="checkbox" id="qtm" ${st.timed?'checked':''}> Таймер 15 секунд — бонус за швидкість</label>
+   <p class="small">Без таймера бали менші, зате можна думати скільки завгодно. Помилки не штрафують — просто такі питання частіше повертаються, поки не засвоїш.</p>`;return}
+  if(st.step===2){const ok=st.res.filter(r=>r.ok).length,B=S.best||(S.best={}),rec=st.score>(B[st.deck]||0),rank=RANK.filter(r=>st.score>=r[0]).pop()[1];
+   el.innerHTML=`<div class="final"><div class="small">${DECK[st.deck][0]}</div><div class="big">${st.score}</div><h3 style="margin:6px 0">${rank}</h3><p class="small" style="margin:0">${ok} з ${st.qs.length} перлин · найдовша серія ${st.maxs}${st.newl?` · засвоєно нових: ${st.newl}`:''}</p>${rec?`<p class="fb good" style="margin-top:12px">Новий рекорд!</p>`:''}</div>
+   ${st.res.some(r=>!r.ok)?`<h3 style="margin:18px 0 6px;font-size:16px">Що варто запам’ятати</h3>${st.res.filter(r=>!r.ok).map(r=>`<div class="miss">${esc(r.q.q)}<br><b>${esc(r.q.right)}</b></div>`).join('')}`:`<p class="why">Жодної помилки. Бухта аплодує.</p>`}
+   <div class="row"><button class="btn pri" data-a="again">Ще раунд</button><button class="btn" data-a="menu">Інша колода</button><button class="btn gh" data-a="home">На острів</button></div>`;return}
+  const q=st.qs[st.i],ans=st.ans!==null,last=st.res[st.res.length-1];
+  el.innerHTML=`<div class="qhead"><span>${st.i+1} / ${st.qs.length}</span>${mult()>1?`<span class="combo">серія ×${mult()}</span>`:''}<span class="sc">${st.score}</span></div>
+   <div class="pearls">${st.qs.map((_,j)=>`<i class="${j<st.res.length?(st.res[j].ok?'ok':'no'):j===st.i?'cur':''}"></i>`).join('')}</div>
+   ${st.timed&&!ans?'<div class="tbar"><span id="tb"></span></div>':''}
+   <div class="qcard"><p class="q">${esc(q.q)}</p>${q.say&&!q.late?'<button class="btn gh" data-a="say" style="margin-top:8px">Послухати вимову</button>':''}
+   <div class="qopts">${q.opts.map((o,j)=>`<button class="opt ${ans?(o===q.right?'right':j===st.ans?'wrong':''):''}" data-a="o${j}" ${ans?'disabled':''}><b>${j+1}</b>${esc(o)}</button>`).join('')}</div></div>
+   ${ans?`<p class="fb ${last.ok?'good':'bad'}">${last.ok?`+${last.pts} · `:st.ans<0?'Час вийшов · ':''}${esc(q.x)}</p><div class="row"><button class="btn pri" data-a="next">${st.i+1<st.qs.length?'Далі':'Підсумок'}</button>${q.say?'<button class="btn" data-a="say">Послухати вимову</button>':''}</div>`:''}`;
+  if(ans)$('[data-a=next]').focus();
+ };
+ const begin=d=>{st.deck=d;st.qs=build(d);st.i=0;st.res=[];st.score=0;st.streak=0;st.maxs=0;st.ans=null;st.newl=0;st.step=1;draw();top0();startTimer()};
+ const next=()=>{if(st.i+1>=st.qs.length){st.step=2;const B=S.best||(S.best={}),rec=st.score>(B[st.deck]||0);if(rec)B[st.deck]=st.score;draw();top0();gain(rec?2:1,rec?'новий рекорд у бухті':'раунд у бухті',5+Math.floor(st.score/10));return}st.i++;st.ans=null;draw();startTimer()};
+ act(el,a=>{
+  if(a==='home')return close();
+  if(a==='menu'){st.step=0;draw();return}
+  if(a==='again')return begin(st.deck);
+  if(a[0]==='d')return begin(a.slice(1));
+  if(a==='say')return speak(st.qs[st.i].say);
+  if(a[0]==='o')return answer(+a.slice(1));
+  if(a==='next')return next();
+ });
+ el.oninput=e=>{if(e.target.id==='qtm')st.timed=e.target.checked};
+ el.onchange=e=>{if(e.target.id==='qtm')st.timed=e.target.checked};
+ el._key=e=>{if(st.step!==1)return;if(st.ans===null&&/^[1-4]$/.test(e.key))answer(+e.key-1);else if(st.ans!==null&&e.key==='Enter'&&document.activeElement?.dataset?.a!=='next'){e.preventDefault();next()}};
+ draw();
+}
+
+/* ---------- 8. pet ---------- */
+const petLv=p=>!p?0:p.xp>=80?2:p.xp>=30?1:0;
+const LVN=['Малюк','Підліток','Дорослий'];
+const petMood=p=>{if(!p)return 'ok';const a=(p.food+p.joy+p.sleep)/3;return a>65?'hi':a>38?'ok':'low'};
+const SHOP=[['scarf','Шарфик',15],['flower','Квітка',10],['glasses','Окуляри',20],['lamp','Ліхтарик',30],['hat','Зюйдвестка',25],['crown','Корона з мушель',40]];
+const FOOD=[['Морська трава',0,10,0],['Ягоди',5,22,3],['Рибка',8,35,5],['Тістечко-мушля',12,50,12]];
+function petSVG(p,o={}){
+ const w=p?.wear||[],lv=petLv(p),m=o.mood||petMood(p),sl=o.sleep,on=k=>w.includes(k);
+ const eyes=sl||m==='low'?`<g stroke="#0b2129" stroke-width="5" fill="none" stroke-linecap="round"><path d="M70 130 Q82 139 94 130"/><path d="M106 130 Q118 139 130 130"/></g>`
+  :m==='hi'?`<g stroke="#0b2129" stroke-width="5" fill="none" stroke-linecap="round"><path d="M70 134 Q82 118 94 134"/><path d="M106 134 Q118 118 130 134"/></g>`
+  :`<circle cx="82" cy="130" r="13" fill="#0b2129"/><circle cx="118" cy="130" r="13" fill="#0b2129"/><circle cx="86" cy="125" r="4.5" fill="#fff"/><circle cx="122" cy="125" r="4.5" fill="#fff"/>`;
+ const mouth=m==='low'&&!sl?`<path d="M93 160 Q100 155 107 160" stroke="#0b2129" stroke-width="3" fill="none" stroke-linecap="round"/>`:m==='hi'?`<path d="M90 152 Q100 166 110 152Z" fill="#0b2129"/>`:`<path d="M92 156 Q100 162 108 156" stroke="#0b2129" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ const ant=on('hat')||on('crown')?'':`<path d="M100 80 C96 66 106 60 100 48" stroke="#8fd3c8" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="44" r="8" fill="#ffe9a8"/>${lv>=2?`<path d="M88 84 C78 70 84 62 76 54" stroke="#8fd3c8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="75" cy="51" r="6" fill="#ffe9a8"/>`:''}`;
+ return `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="184" rx="46" ry="7" fill="#000" opacity=".3"/>${ant}
+ <path d="M50 178 C40 120 60 80 100 80 C140 80 160 120 150 178Z" fill="#8fd3c8"/><path d="M100 80 C140 80 160 120 150 178 L128 178 C142 132 132 96 100 80Z" fill="#69b1a7"/>
+ ${eyes}<ellipse cx="66" cy="152" rx="9" ry="5" fill="#ff6b57" opacity=".55"/><ellipse cx="134" cy="152" rx="9" ry="5" fill="#ff6b57" opacity=".55"/>${mouth}
+ ${on('glasses')?`<g fill="none" stroke="#2a3436" stroke-width="4"><circle cx="82" cy="130" r="18"/><circle cx="118" cy="130" r="18"/><path d="M100 128 L100 128"/><path d="M98 128 Q100 124 102 128"/></g>`:''}
+ ${on('scarf')?`<path d="M54 160 Q100 178 146 160 L148 172 Q100 190 52 172Z" fill="#ff6b57"/><path d="M120 172 L128 196 L114 196 L110 176Z" fill="#c9503f"/>`:''}
+ ${on('hat')?`<path d="M62 96 Q100 46 138 96Z" fill="#ffd36e"/><ellipse cx="100" cy="96" rx="56" ry="9" fill="#e8b84f"/>`:''}
+ ${on('crown')?`<path d="M68 92 L72 62 L86 80 L100 56 L114 80 L128 62 L132 92Z" fill="#f2a7b5"/><circle cx="100" cy="74" r="5" fill="#f4efe6"/><circle cx="76" cy="84" r="3.5" fill="#f4efe6"/><circle cx="124" cy="84" r="3.5" fill="#f4efe6"/>`:''}
+ ${on('flower')?`<g transform="translate(136 96)"><circle cx="0" cy="-9" r="7" fill="#f2a7b5"/><circle cx="9" cy="0" r="7" fill="#f2a7b5"/><circle cx="0" cy="9" r="7" fill="#f2a7b5"/><circle cx="-9" cy="0" r="7" fill="#f2a7b5"/><circle r="5" fill="#ffd36e"/></g>`:''}
+ ${on('lamp')?`<g transform="translate(166 132)"><circle r="20" fill="#ffe9a8" opacity=".25"/><line x1="0" y1="-22" x2="0" y2="-12" stroke="#2a3436" stroke-width="3"/><rect x="-8" y="-12" width="16" height="20" rx="3" fill="#ffe9a8" stroke="#2a3436" stroke-width="2"/></g>`:''}
+ ${sl?`<text x="146" y="70" font-family="Unbounded" font-size="22" fill="#cfe3df">z</text><text x="162" y="50" font-family="Unbounded" font-size="16" fill="#cfe3df">z</text>`:''}
+ </svg>`;
+}
+function petTick(){const p=S.pet;if(!p)return;const h=(Date.now()-(p.t||Date.now()))/36e5;if(h>.05){for(const k of['food','joy','sleep'])p[k]=Math.max(12,Math.round(p[k]-h*3));p.t=Date.now()}}
+const WXLINE={rain:'Бачу, в тебе сьогодні злива. Я просто посиджу поруч, нічого не кажучи.',storm:'Гроза? Можна я потримаю твою куртку, поки ти злишся? Злитися — нормально.',wind:'Буревій… Давай разом порахуємо чайок. Одна. Дві. Ти тут, і я тут.',fog:'Туман. Нічого, я сьогодні теж лінивий. Може, одна мацюпусінька справа — і все?',cloud:'Хмарно, так? Знаєш, ти мені подобаєшся навіть у хмарні дні.',sun:'Ясно! Розкажи мені щось хороше з сьогодні. Я люблю такі історії.'};
+const PETL=['Вода сьогодні була? Я — так, ціле море.','Ти не мусиш бути продуктивним острівом. Просто островом — достатньо.','Я тут знайшов мушлю. Вона кривенька. Як і все найкраще.','Мені подобається, коли ти приходиш. Навіть просто так.','Я колись був Критиком. Тепер я просто вболіваю за тебе.','Плечі вниз. Щелепу розтисни. Ось так. Дякую.','Знаєш, що спільного в мене і в тебе? Ми обидва ростемо, навіть коли не помітно.','Якщо сьогодні важко — це не означає, що ти робиш щось не так.'];
+function pet(el){
+ if(!S.pet&&S.critic)S.pet={name:S.critic,food:70,joy:70,sleep:70,t:Date.now(),xp:0,own:[],wear:[]};
+ petTick();
+ let line='',fx='',sleep=false,tab='care';
+ const lw=S.weather[0];
+ const say=()=>{const p=S.pet;if(petMood(p)==='low')return 'Я трохи засумував, але я не ображаюся. Я завжди тебе дочекаюся.';if(lw&&lw.d===today())return WXLINE[lw.k];return PETL[Math.random()*PETL.length|0]};
+ const draw=()=>{const p=S.pet;
+  if(!p){el.innerHTML=`<div class="petscene"><div class="petbox">${petSVG({xp:0,wear:[]},{mood:'ok'})}</div><div class="bubble">Привіт… Я вилупився з першого світла маяка. Як мене звати?</div></div>
+   <label for="pn">Ім’я для улюбленця</label><input id="pn" maxlength="20" placeholder="наприклад, Світлик">
+   <p class="small">Він ніколи не помре й не образиться, якщо ти довго не заходиш. Тут немає провини — лише турбота.</p>
+   <div class="row"><button class="btn pri" data-a="adopt">Залишити собі</button></div>`;return}
+  if(!line)line=say();
+  const bar=(n,v,c)=>`<div><span>${n}</span><i><b style="width:${v}%;background:${c}"></b></i></div>`;
+  el.innerHTML=`<div class="petscene"><div class="petbox ${fx}" data-a="pat">${petSVG(p,{sleep})}</div><div class="bubble">${esc(line)}</div><div class="hearts" id="hearts"></div></div>
+   <div class="petinfo"><div><h3>${esc(p.name)}</h3><span class="small">${LVN[petLv(p)]} · турботи: ${p.xp}${petLv(p)<2?` / ${petLv(p)?80:30} до наступного зросту`:''}</span></div><span class="shells">${S.shells||0} ${plural(S.shells||0,['мушля','мушлі','мушель'])}</span></div>
+   <div class="stats">${bar('Ситість',p.food,'#ffd36e')}${bar('Радість',p.joy,'#f2a7b5')}${bar('Сили',p.sleep,'#8fd3c8')}</div>
+   <div class="chips" style="margin-top:14px">${[['care','Турбота'],['food','Годування'],['shop','Крамничка']].map(t=>`<button class="chip ${tab===t[0]?'sel':''}" data-a="tab${t[0]}">${t[1]}</button>`).join('')}</div>
+   <div style="margin-top:14px">${tab==='care'?`<div class="row" style="margin:0"><button class="btn" data-a="pat">Погладити</button><button class="btn" data-a="play">Кинути мушлю</button><button class="btn" data-a="nap">Вкласти поспати</button><button class="btn" data-a="talk">Поговорити</button></div><p class="small" style="margin-top:12px">Мушлі заробляються в усіх місцях острова. Турбота про когось маленького — це тренування турботи про себе: той самий м’яз.</p>`
+   :tab==='food'?`<div class="shopg">${FOOD.map((f,j)=>`<button class="item" data-a="eat${j}" ${f[1]>(S.shells||0)?'disabled':''}><b>${f[0]}</b><small>${f[1]?f[1]+' мушель':'безкоштовно'} · +${f[2]} ситості</small></button>`).join('')}</div>`
+   :`<div class="shopg">${SHOP.map(s=>{const own=p.own.includes(s[0]),wr=p.wear.includes(s[0]);return `<button class="item ${wr?'sel':''}" data-a="buy${s[0]}" ${!own&&s[2]>(S.shells||0)?'disabled':''}><b>${s[1]}</b><small>${own?(wr?'одягнено · зняти':'вдягнути'):s[2]+' мушель'}</small></button>`}).join('')}</div>`}</div>`;
+ };
+ const hearts=()=>{const h=$('#hearts');if(!h)return;for(let i=0;i<5;i++){const s=document.createElement('span');s.textContent='♥';s.style.left=(35+Math.random()*30)+'%';s.style.animationDelay=(i*.12)+'s';h.appendChild(s)}};
+ const care=(k,v,xp,msg)=>{const p=S.pet;p[k]=Math.min(100,p[k]+v);p.xp+=xp;p.t=Date.now();if(msg)line=msg;save();drawAll()};
+ act(el,(a)=>{const p=S.pet;
+  if(a==='adopt'){S.pet={name:($('#pn').value||'').trim()||'Світлик',food:70,joy:70,sleep:70,t:Date.now(),xp:0,own:[],wear:[]};save();drawAll();line='Ура! Тепер у мене є ім’я. І є ти.';draw();return}
+  if(!p)return;
+  if(a.startsWith('tab')){tab=a.slice(3);draw();return}
+  if(a==='pat'){sleep=false;care('joy',5,1,PETL[Math.random()*PETL.length|0]);fx='wig';draw();hearts();return}
+  if(a==='play'){sleep=false;care('joy',15,2,['Ще! Ще!','Я майже впіймав!','Ти класно кидаєш.'][Math.random()*3|0]);p.sleep=Math.max(12,p.sleep-5);fx='jump';draw();return}
+  if(a==='nap'){sleep=true;care('sleep',40,1,'Хррр… Дякую… Тобі теж можна відпочити, ти знаєш?');fx='';draw();return}
+  if(a==='talk'){sleep=false;line=say();fx='wig';draw();return}
+  if(a.startsWith('eat')){const f=FOOD[+a.slice(3)];if(f[1]>(S.shells||0))return;S.shells-=f[1];sleep=false;care('food',f[2],1+(f[1]?1:0),['Ням!','Смакота. Ти теж поїж сьогодні щось смачне, домовились?','Оце так бенкет!'][Math.random()*3|0]);if(f[3])p.joy=Math.min(100,p.joy+f[3]);fx='jump';draw();return}
+  if(a.startsWith('buy')){const k=a.slice(3),s=SHOP.find(x=>x[0]===k);if(!p.own.includes(k)){if(s[2]>(S.shells||0))return;S.shells-=s[2];p.own.push(k);p.wear.push(k);line=`${s[1]}! Я виглядаю неймовірно.`}else{p.wear=p.wear.includes(k)?p.wear.filter(x=>x!==k):[...p.wear,k]}save();drawAll();fx='wig';draw();return}
+ });
+ draw();
+}
+
+/* ---------- 9. ferry novel ---------- */
+const LOOK={marta:{skin:'#e8b996',hair:'#2a1a14',st:'long',top:'#7fb0e0'},denys:{skin:'#d9a07a',hair:'#6b4a33',st:'short',top:'#3d6b5c'},sonia:{skin:'#f1c7a5',hair:'#c9503f',st:'hood',top:'#ff6b57'},boat:{skin:'#c98d6a',hair:'#cfd8d4',st:'cap',top:'#2a4a5a'}};
+function face(k,m){const l=LOOK[k];
+ const hairB=l.st==='long'?`<path d="M30 70 C26 26 114 26 110 70 L116 130 L24 130Z" fill="${l.hair}"/>`:l.st==='hood'?`<path d="M20 130 C10 30 130 30 120 130Z" fill="${l.top}"/>`:'';
+ const hairT=l.st==='long'?`<path d="M38 52 C50 30 96 30 104 56 C86 46 60 46 38 60Z" fill="${l.hair}"/>`:l.st==='short'?`<path d="M38 60 C36 30 104 28 104 58 C92 44 60 40 38 60Z" fill="${l.hair}"/>`:l.st==='hood'?`<path d="M40 56 C50 40 92 40 100 56 C88 50 56 50 40 60Z" fill="${l.hair}"/>`:`<path d="M34 50 L106 50 L100 34 C86 24 54 24 40 34Z" fill="#2a3436"/><rect x="30" y="48" width="84" height="7" rx="3" fill="#1c2628"/>`;
+ const beard=k==='boat'?`<path d="M44 82 C48 112 92 112 96 82 C88 96 52 96 44 82Z" fill="${l.hair}"/>`:'';
+ const mouth=m==='happy'?`<path d="M60 88 Q70 98 80 88" stroke="#3a1f14" stroke-width="3" fill="none" stroke-linecap="round"/>`:m==='sad'?`<path d="M60 92 Q70 85 80 92" stroke="#3a1f14" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<path d="M62 90 L78 90" stroke="#3a1f14" stroke-width="3" stroke-linecap="round"/>`;
+ const brow=m==='sad'?`<path d="M50 60 L60 56 M90 60 L80 56" stroke="#3a1f14" stroke-width="3" stroke-linecap="round"/>`:'';
+ return `<svg viewBox="0 0 140 150" aria-hidden="true">${hairB}<path d="M24 150 C24 118 116 118 116 150Z" fill="${l.top}"/><rect x="62" y="98" width="16" height="22" fill="${l.skin}"/><ellipse cx="70" cy="72" rx="32" ry="36" fill="${l.skin}"/>${hairT}${brow}<circle cx="57" cy="70" r="3.5" fill="#2a1a14"/><circle cx="83" cy="70" r="3.5" fill="#2a1a14"/>${m==='sad'?'':`<ellipse cx="50" cy="84" rx="6" ry="3.5" fill="#ff6b57" opacity=".3"/><ellipse cx="90" cy="84" rx="6" ry="3.5" fill="#ff6b57" opacity=".3"/>`}${mouth}${beard}</svg>`}
+const STORY={
+ marta:{n:'Марта, 19',sub:'Паніка перед іспитом',lesson:'Валідація → тіло → думки. Спершу визнати почуття, потім знизити хвилю через тіло (заземлення, холод), і лише тоді працювати з думками (декатастрофізація).',nodes:{
+  m1:{m:'sad',nar:'На кормі дівчина стискає поручні й дихає часто-часто. Біля ніг розсипані конспекти.',say:'Завтра іспит… я нічого не пам’ятаю… серце зараз вискочить…',ch:[
+   ['Заспокойся, це ж просто іспит.',0,'«Заспокойся» ще нікого не заспокоїло. Людина чує: «твої почуття — перебільшення». Спробуй інакше.'],
+   ['Звучить так, ніби тебе зараз накриває. Я поруч. Хочеш, разом щось спробуємо?','m2'],
+   ['Давай я поганяю тебе по білетах прямо зараз!',0,'Намір добрий, але в паніці мозок не вчиться — він виживає. Спершу треба збити хвилю.']]},
+  m2:{m:'sad',say:'Давай… Тільки не кажи мені «просто дихай», від цього ще гірше.',ch:[
+   ['Назви п’ять речей, які ти зараз бачиш на палубі.','m3'],
+   ['Подумай про щось хороше!',0,'Наказати собі думати про хороше в паніці — як наказати собі заснути. Мозку потрібне конкретне завдання на відчуття.'],
+   ['Тримай холодну пляшку води. Притисни до щоки й рахуй до тридцяти.','m3']]},
+  m3:{m:'ok',nar:'Вона повільно оглядається. Дихання рівнішає.',say:'Ліхтар… канат… чайка… твої кеди… зірки. Ух. Трохи відпустило. А якщо я завтра однаково все забуду?',ch:[
+   ['Не думай про це.',0,'Спробуй зараз НЕ думати про білого ведмедя. Ось. Придушені думки повертаються сильнішими.'],
+   ['Давай так: що найгірше може статися? А найкраще? А найімовірніше?','m4'],
+   ['Ну, таке буває, можеш і забути.',0,'Чесно, але тривога саме цього й чекає — підтвердження. Допоможи їй побачити інші варіанти.']]},
+  m4:{m:'happy',end:1,say:'Найгірше — завалю й перескладу. Найкраще — четвірка. Найімовірніше… щось посередині. І я ж учила, насправді. Дякую. Піду посплю — це зараз корисніше за конспекти.'}}},
+ denys:{n:'Денис, 17',sub:'Розрив і «мене ніхто не полюбить»',lesson:'Почути біль → м’яко перевірити «завжди» й «ніколи» сократичним питанням → дозволити сум. Людина сама бачить дірки у своєму вироку — і це переконує сильніше за компліменти.',nodes:{
+  d1:{m:'sad',nar:'Хлопець сидить на рюкзаку й гортає старі фото. Потім вимикає телефон і дивиться у воду.',say:'Вона мене кинула. Позавчора. Мабуть, зі мною просто щось не так. Мене ніхто ніколи нормально не полюбить.',ch:[
+   ['Та забий! У морі ще повно риби.',0,'Поспішна розрада знецінює біль. Спершу людині треба, щоб її почули.'],
+   ['Звучить дуже боляче. Позавчора — це ж зовсім свіже.','d2'],
+   ['А що ти зробив не так?',0,'Зараз це прозвучить як допит і лише підтвердить «зі мною щось не так». Розбір — потім, підтримка — спершу.']]},
+  d2:{m:'sad',say:'Ага. Ніби все розвалилося. Кажу ж — ніхто і ніколи.',ch:[
+   ['Ти що, ти ж класний! Все буде супер!',0,'Тепло, але він не повірить: переконання не змінюються від компліментів. Краще допомогти йому самому засумніватися.'],
+   ['«Ніхто» і «ніколи» — великі слова. Звідки ти знаєш, що буде через роки?','d3'],
+   ['Може, ти справді поки не дуже вмієш у стосунки.',0,'Це підсилює ярлик, у який він і так вірить. Спробуй м’якше.']]},
+  d3:{m:'ok',say:'Ну… не знаю, звісно. До неї мене любила Оля, хоч і в дев’ятому класі. І друзі є. Але все одно паскудно.',ch:[
+   ['Тоді годі сумувати!',0,'Сум не вимикається логікою. Йому треба місце й час.'],
+   ['Тобі й має бути паскудно. Це означає, що вона була для тебе важлива.','d4']]},
+  d4:{m:'happy',end:1,say:'Дякую, що не кажеш «забий». Напишу другові, хай завтра зайде. Посидимо, як колись.'}}},
+ sonia:{n:'Соня, 18',sub:'Сором після вечірки',lesson:'Ефект прожектора (Gilovich, 2000): нам здається, що нас помічають приблизно вдвічі частіше, ніж насправді. Сором тане, коли про нього говорять уголос і не засуджують.',nodes:{
+  s1:{m:'sad',nar:'Біля бару дівчина ховається в капюшон по самий ніс.',say:'Я на вечірці при всіх ляпнула дурницю. Всі бачили. Тепер усі думають, що я дивна. Більше туди не піду. Ніколи.',ch:[
+   ['Ой, та всім байдуже!',0,'Може, й так, але зараз вона почує: «твоє переживання — дурне». Сором зменшується, коли його вислуховують.'],
+   ['А що саме сталося? Розкажи.','s2'],
+   ['Ну, ляпнула — то ляпнула. Буває.',0,'Факт правильний, тон холодний. Сором після такого ховається ще глибше.']]},
+  s2:{m:'sad',say:'Я сказала «смачного» людині, яка йшла в туалет.',nar:'Вона закриває обличчя руками.',ch:[
+   ['Так, це кринж.',0,'Тепер вона точно більше нікому не розкаже. Спробуй разом посміятися, а не з неї.'],
+   ['Ха, це ж готовий мем! Таке буває з кожним — мій друг якось відповів офіціантові на «смачного» — «і вам також».','s3']]},
+  s3:{m:'ok',say:'Тобі легко казати. Вони всі на мене дивилися!',ch:[
+   ['Тоді справді краще поки не ходити.',0,'Уникання годує сором: мозок вирішить, що це справді була катастрофа.'],
+   ['Є така штука — ефект прожектора: нам здається, що нас помічають набагато частіше, ніж насправді. Пам’ятаєш, що ляпнув хтось інший на минулій вечірці?','s4']]},
+  s4:{m:'happy',end:1,say:'…Ні. Взагалі не пам’ятаю. Ха. Окей, наступного разу піду. І скажу всім «смачного». Навмисно.'}}},
+};
+function ferry(el){
+ S.ferry=S.ferry||[];
+ let who=null,node=null,fb=null,txt='';
+ const scene=(k,m)=>`<div class="fscene"><svg class="deckbg" viewBox="0 0 600 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="600" height="220" fill="#0a2630"/><circle cx="90" cy="50" r="18" fill="#f6efd9"/><rect y="120" width="600" height="100" fill="#0c4653"/><path d="M0 150 L600 150 L560 220 L40 220Z" fill="#6b4a33"/><path d="M0 150 L600 150" stroke="#f4efe6" stroke-width="6"/><g stroke="#f4efe6" stroke-width="4">${[40,120,200,280,360,440,520].map(x=>`<line x1="${x}" y1="110" x2="${x}" y2="150"/>`).join('')}</g><line x1="20" y1="112" x2="580" y2="112" stroke="#f4efe6" stroke-width="5"/><circle cx="470" cy="70" r="30" fill="#ffe9a8" opacity=".2"/><rect x="462" y="58" width="16" height="22" rx="3" fill="#ffe9a8"/></svg>${k?`<div class="who">${face(k,m)}</div>`:''}</div>`;
+ const draw=()=>{
+  if(!who){const all=['marta','denys','sonia'].every(k=>S.ferry.includes(k));
+   el.innerHTML=`${scene(null)}<p style="margin-top:14px">Нічний пором між островами. На палубі — пасажири, яким зараз непросто. Ти вчишся технік, допомагаючи іншим: це легше, ніж собі, і працює так само.</p>
+   <div class="pax">${['marta','denys','sonia'].map(k=>`<button class="paxb" data-a="p${k}">${face(k,S.ferry.includes(k)?'happy':'sad')}<span><b>${STORY[k].n}</b><small>${STORY[k].sub}</small>${S.ferry.includes(k)?'<em>Допомога надана</em>':''}</span></button>`).join('')}
+   <button class="paxb" data-a="pboat" ${all?'':'disabled'}>${face('boat','ok')}<span><b>Перевізник</b><small>${all?'Хоче поговорити з тобою':'Підійде, коли допоможеш усім трьом'}</small></span></button></div>`;return}
+  if(who==='boat'){
+   if(node==='b1')el.innerHTML=`${scene('boat','ok')}<div class="dlg"><p class="nar">Пором майже біля острова. До тебе підходить перевізник у старому кашкеті.</p><p class="line"><b>Перевізник:</b> Я бачив, як ти говориш з людьми. Тепло, без «забий» і «заспокойся». Можна тепер про тебе?</p>${fb?`<p class="fb bad">${fb}</p>`:''}</div><div class="opts"><button class="opt" data-a="bx">Про мене? Та в мене все норм.</button><button class="opt" data-a="b2">Ну… можна.</button></div>`;
+   if(node==='b2')el.innerHTML=`${scene('boat','ok')}<div class="dlg"><p class="line"><b>Перевізник:</b> Уяви, що на палубі сидить людина з твоїм сьогоднішнім днем і твоїми думками. Які слова їй зараз потрібні?</p></div><label for="lt">Напиши їй кілька речень</label><textarea id="lt" rows="4">${esc(txt)}</textarea><div class="row"><button class="btn pri" data-a="b3">Віддати перевізнику</button></div><p class="small" id="lerr"></p>`;
+   if(node==='b3')el.innerHTML=`${scene('boat','happy')}<div class="dlg"><p class="line"><b>Перевізник:</b> А тепер прочитай це собі. Це ті самі слова. Ти заслуговуєш на них не менше, ніж Марта, Денис і Соня.</p></div><div class="letter">${esc(txt)}</div><div class="why">Це вправа з терапії, сфокусованої на співчутті (CFT): ми вміємо бути добрими до інших, і цей навик можна «розвернути» на себе. Лист збережено в скрині — перечитуй у важкі дні.</div><div class="row"><button class="btn pri" data-a="menu">До пасажирів</button><button class="btn" data-a="home">На острів</button></div>`;
+   return}
+  const s=STORY[who],n=s.nodes[node];
+  el.innerHTML=`${scene(who,n.m)}<div class="dlg">${n.nar?`<p class="nar">${n.nar}</p>`:''}<p class="line"><b>${s.n.split(',')[0]}:</b> ${n.say}</p>${fb?`<p class="fb bad">${fb}</p>`:''}</div>
+  ${n.end?`<div class="why"><b>Що ви щойно зробили разом:</b> ${s.lesson}</div><div class="row"><button class="btn pri" data-a="menu">До інших пасажирів</button><button class="btn" data-a="home">На острів</button></div>`
+  :`<div class="opts">${n.ch.map((c,j)=>`<button class="opt" data-a="c${j}">${esc(c[0])}</button>`).join('')}</div>`}`;
+ };
+ act(el,a=>{
+  if(a==='home')return close();
+  if(a==='menu'){who=null;fb=null;draw();top0();return}
+  if(a[0]==='p'){who=a.slice(1);fb=null;node=who==='boat'?'b1':Object.keys(STORY[who].nodes)[0];draw();top0();return}
+  if(a==='bx'){fb='Перевізник усміхається: «Я тридцять років вожу пором. „Все норм“ найчастіше кажуть ті, кому найважче».';draw();return}
+  if(a==='b2'){node='b2';fb=null;draw();return}
+  if(a==='b3'){txt=($('#lt').value||'').trim();if(!txt){$('#lerr').textContent='Хоч одне речення — для тієї людини на палубі.';return}const first=!S.letter;S.letter=txt;node='b3';if(first)gain(3,'лист собі');else save();draw();top0();return}
+  if(a[0]==='c'){const n=STORY[who].nodes[node],c=n.ch[+a.slice(1)];
+   if(!c[1]){fb=c[2];draw();return}
+   fb=null;node=c[1];
+   if(STORY[who].nodes[node].end&&!S.ferry.includes(who)){S.ferry.push(who);gain(2,'пасажиру стало легше')}
+   draw();top0()}
+ });
+ el.oninput=e=>{if(e.target.id==='lt')txt=e.target.value};
+ draw();
+}
+
+/* ---------- 10. constellations ---------- */
+const CAT=[['brave','Сміливість','#ffd36e',[110,90]],['care','Турбота про себе','#8fd3c8',[300,70]],['done','Зроблені справи','#f4efe6',[490,100]],['people','Люди','#f2a7b5',[170,250]],['joy','Радість','#7fb0e0',[430,255]]];
+const SUGG=['Встати з ліжка, коли не хотілося','Відповісти на складне повідомлення','Поїсти нормально','Сказати «ні»','Сходити до лікаря','Розсмішити когось','Почати відкладену справу','Гарний захід сонця'];
+function sky(el){
+ S.stars=S.stars||[];S.cons=S.cons||{};
+ let cat='brave',sel=-1,txt='',mode='';
+ const svg=()=>{const st=S.stars;let lines='',dots='';
+  CAT.forEach(c=>{const ss=st.map((s,i)=>[s,i]).filter(x=>x[0].c===c[0]);if(ss.length>1)lines+=`<polyline points="${ss.map(x=>x[0].x+','+x[0].y).join(' ')}" fill="none" stroke="${c[2]}" stroke-opacity=".45" stroke-width="1.5"/>`;
+   if(ss.length>=3){const cx=ss.reduce((a,x)=>a+x[0].x,0)/ss.length,cy=Math.max(...ss.map(x=>x[0].y))+22;lines+=`<text x="${cx}" y="${Math.min(cy,350)}" text-anchor="middle" fill="${c[2]}" font-size="13" font-family="Manrope" font-weight="700" opacity=".8">${esc(S.cons[c[0]]||c[1])}</text>`}});
+  st.forEach((s,i)=>{const c=CAT.find(x=>x[0]===s.c);dots+=`<g data-a="st${i}" class="star"><circle cx="${s.x}" cy="${s.y}" r="16" fill="transparent"/><circle cx="${s.x}" cy="${s.y}" r="${i===sel?9:6}" fill="${c[2]}" opacity=".25"/><circle cx="${s.x}" cy="${s.y}" r="${i===sel?4.5:3}" fill="${c[2]}"/></g>`});
+  return `<svg class="skysvg" viewBox="0 0 600 360" aria-label="Небо з твоїми зірками"><rect width="600" height="360" fill="url(#gs2)"/><defs><linearGradient id="gs2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030d12"/><stop offset="1" stop-color="#123a46"/></linearGradient></defs>${Array.from({length:40},(_,i)=>`<circle cx="${(i*137)%600}" cy="${(i*89)%360}" r=".8" fill="#f6efd9" opacity=".35"/>`).join('')}${lines}${dots}${st.length?'':`<text x="300" y="185" text-anchor="middle" fill="#9dbcb9" font-family="Manrope" font-size="16">Тут поки темно. Запали першу зірку.</text>`}</svg>`};
+ const draw=()=>{const s=S.stars[sel],c=s&&CAT.find(x=>x[0]===s.c);
+  const ready=CAT.filter(c=>S.stars.filter(s=>s.c===c[0]).length>=3);
+  el.innerHTML=`<p>Критик пам’ятає кожну помилку, а хороше зникає за день. Тут — твій банк доказів: кожна маленька перемога чи хороший момент стає зіркою. Зірки одного виду складаються в сузір’я.</p>
+  ${svg()}
+  ${s?`<div class="starcard" style="border-color:${c[2]}"><small style="color:${c[2]}">${c[1]} · ${esc(s.d)}</small><p>${esc(s.t)}</p></div>`:''}
+  ${mode==='proof'?`<div class="why"><b>Докази від тебе ж:</b>${shuffle(S.stars).slice(0,3).map(x=>`<p style="margin:8px 0 0">• ${esc(x.t)}</p>`).join('')}<p class="small" style="margin-top:10px">Поганий день не скасовує цих зірок. Вони просто сховані за хмарами.</p></div>`:''}
+  <label for="sx">Що сьогодні вийшло або було хорошим? Навіть крихітне.</label>
+  <textarea id="sx" rows="2" maxlength="160">${esc(txt)}</textarea>
+  <div class="chips" style="margin-top:8px">${SUGG.map((g,j)=>`<button class="chip" data-a="g${j}" style="font-size:14px">${g}</button>`).join('')}</div>
+  <p style="margin:14px 0 6px;font-weight:600">Яке це сузір’я?</p>
+  <div class="chips">${CAT.map(c=>`<button class="chip ${cat===c[0]?'sel':''}" data-a="k${c[0]}"><span class="sw" style="background:${c[2]}"></span>${esc(S.cons[c[0]]||c[1])}</button>`).join('')}</div>
+  <div class="row"><button class="btn pri" data-a="add">Запалити зірку</button>${S.stars.length>=3?'<button class="btn" data-a="proof">У мене поганий день</button>':''}</div><p class="small" id="serr"></p>
+  ${ready.length?`<details class="namecons"><summary>Дати сузір’ям власні назви</summary>${ready.map(c=>`<label for="cn_${c[0]}">${c[1]}</label><input id="cn_${c[0]}" maxlength="30" value="${esc(S.cons[c[0]]||'')}" placeholder="${c[1]}">`).join('')}<div class="row"><button class="btn" data-a="names">Зберегти назви</button></div></details>`:''}`;
+ };
+ act(el,a=>{
+  if(a.startsWith('st')){sel=+a.slice(2);mode='';draw();return}
+  if(a[0]==='g'){txt=SUGG[+a.slice(1)];draw();return}
+  if(a[0]==='k'){cat=a.slice(1);draw();return}
+  if(a==='proof'){mode=mode?'':'proof';draw();return}
+  if(a==='names'){CAT.forEach(c=>{const i=$('#cn_'+c[0]);if(i)S.cons[c[0]]=i.value.trim()});save();toast('Сузір’я названо');draw();return}
+  if(a==='add'){const t=txt.trim();if(!t){$('#serr').textContent='Напиши, що саме — або обери підказку.';return}
+   const c=CAT.find(x=>x[0]===cat),n=S.stars.filter(s=>s.c===cat).length,ang=n*2.1,rad=18+n*9;
+   const x=Math.round(Math.min(580,Math.max(20,c[3][0]+Math.cos(ang)*rad+(Math.random()*16-8)))),y=Math.round(Math.min(340,Math.max(20,c[3][1]+Math.sin(ang)*rad*.7+(Math.random()*12-6))));
+   S.stars.push({t,c:cat,x,y,d:today()});sel=S.stars.length-1;txt='';mode='';
+   const td=S.stars.filter(s=>s.d===today()).length;
+   if(td<=3)gain(1,'нова зірка');else{S.shells=(S.shells||0)+2;save();drawAll();toast('Зірку запалено · +2 мушлі')}
+   draw();return}
+ });
+ el.oninput=e=>{if(e.target.id==='sx')txt=e.target.value};
+ draw();
+}
+
+/* ---------- 11. fireflies arcade ---------- */
+const THO=['а раптом…','ти не встигнеш','всі дивляться','це кринж','а що як','ти мусиш','знову ти','вже пізно','а вони що?'];
+function ff(el){
+ const st={step:0,score:0,combo:0,hits:0,miss:0,t0:0,objs:[],parts:[],msg:'',msgT:0,target:'gold',lastSw:0,best:S.ffbest||0};
+ const COL={gold:'#ffd36e',mint:'#8fd3c8'},NAME={gold:'золотих',mint:'бірюзових'};
+ const D=60;
+ const intro=()=>{el.innerHTML=`<p>Аркада на увагу. Лови світлячків потрібного кольору й не чіпай думки-мошки — вони пропливуть самі. Ціль змінюватиметься: спершу золоті, потім бірюзові, а наприкінці — що кілька секунд.</p>
+  <div class="why">Це гра на основі тренування уваги (ATT) з метакогнітивної терапії Адріана Веллса. Увага — як прожектор, і ним можна керувати. Що краще ти вмієш навмисно переводити його, то менше над тобою влада в нав’язливих думок.</div>
+  <p class="small" style="margin-top:10px">Раунд — 60 секунд. Рекорд: ${st.best}</p>
+  <div class="row"><button class="btn pri" data-a="go">Почати</button></div>`};
+ const end=()=>{cancelAnimationFrame(raf);const rec=st.score>(S.ffbest||0);if(rec)S.ffbest=st.score;const acc=st.hits+st.miss?Math.round(st.hits/(st.hits+st.miss)*100):0;
+  el.innerHTML=`<div class="final"><div class="small">Світлячки</div><div class="big">${st.score}</div><p class="small" style="margin:0">влучність ${acc}% · спіймано ${st.hits}</p>${rec?'<p class="fb good" style="margin-top:12px">Новий рекорд!</p>':''}</div>
+  <div class="why">Бачиш, як думки-мошки відволікали? У житті так само: не треба їх ловити чи проганяти — достатньо повернути прожектор туди, куди хочеш ти.</div>
+  <div class="row"><button class="btn pri" data-a="go">Ще раунд</button><button class="btn" data-a="home">На острів</button></div>`;
+  gain(rec?2:1,rec?'рекорд у світлячків':'раунд зі світлячками',3+Math.floor(st.score/40))};
+ const start=()=>{
+  Object.assign(st,{step:1,score:0,combo:0,hits:0,miss:0,objs:[],parts:[],msg:'Лови золотих!',msgT:performance.now(),target:'gold',lastSw:0});
+  el.innerHTML=`<div class="ffhud"><span id="fft">Лови: золотих</span><span id="ffc"></span><span id="ffs">0</span><span id="fftime">60</span></div><canvas id="ffcv" class="ffcv"></canvas>`;
+  const cv=$('#ffcv'),ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1);
+  const W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.scale(dpr,dpr);
+  st.t0=performance.now();let lastSpawn=0;
+  const spawn=(now,el2)=>{const lvl=el2<20?0:el2<40?1:2,r=Math.random();
+   if(r<(lvl?0.22:0.25)){const w=THO[Math.random()*THO.length|0];st.objs.push({k:'th',w,x:-90,y:30+Math.random()*(H-60),vx:30+Math.random()*25+lvl*10,vy:0,r:26,ph:0})}
+   else{const k=lvl===0?'gold':(Math.random()<.5?'gold':'mint');st.objs.push({k,x:20+Math.random()*(W-40),y:H+10,vx:(Math.random()-.5)*50,vy:-(40+Math.random()*40+lvl*15),r:11,ph:Math.random()*6,life:0})}};
+  cv.onpointerdown=e=>{const b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let best=null,bd=1e9;
+   for(const o of st.objs){const d=Math.hypot(o.x-x,o.y-y);if(o.k==='th'){if(x>o.x-6&&x<o.x+o.tw+6&&Math.abs(y-o.y)<18&&d<bd){best=o;bd=0}}else if(d<o.r+18&&d<bd){best=o;bd=d}}
+   if(!best)return;
+   if(best.k===st.target){st.combo++;const m=st.combo>=10?3:st.combo>=5?2:1;st.score+=10*m;st.hits++;for(let i=0;i<10;i++)st.parts.push({x:best.x,y:best.y,vx:(Math.random()-.5)*160,vy:(Math.random()-.5)*160,l:1,c:COL[best.k]});st.objs=st.objs.filter(o=>o!==best)}
+   else{st.combo=0;st.miss++;st.msg=best.k==='th'?'Думку не треба ловити — хай пропливе':'Не той колір';st.msgT=performance.now()}};
+  let prev=performance.now();
+  const loop=now=>{const dt=Math.min(.05,(now-prev)/1000);prev=now;const el2=(now-st.t0)/1000;
+   if(el2>=D){st.step=2;return end()}
+   const lvl=el2<20?0:el2<40?1:2;
+   if(lvl===1&&st.target==='gold'&&st.lastSw===0){st.target='mint';st.lastSw=el2;st.msg='Тепер лише бірюзові!';st.msgT=now}
+   if(lvl===2&&el2-st.lastSw>6){st.target=st.target==='gold'?'mint':'gold';st.lastSw=el2;st.msg=`Перемикай: ${NAME[st.target]}!`;st.msgT=now}
+   if(now-lastSpawn>(lvl===0?520:lvl===1?420:340)){spawn(now,el2);lastSpawn=now}
+   ctx.clearRect(0,0,W,H);
+   for(const o of st.objs){o.ph+=dt*3;
+    if(o.k==='th'){o.x+=o.vx*dt;ctx.font='700 15px Manrope,sans-serif';o.tw=ctx.measureText(o.w).width+20;ctx.fillStyle='#3d1f1b';ctx.beginPath();ctx.roundRect?ctx.roundRect(o.x-10,o.y-16,o.tw,32,16):ctx.rect(o.x-10,o.y-16,o.tw,32);ctx.fill();ctx.fillStyle='#ffb4a8';ctx.fillText(o.w,o.x,o.y+5)}
+    else{o.x+=(o.vx+Math.sin(o.ph)*30)*dt;o.y+=o.vy*dt;const c=COL[o.k],g=ctx.createRadialGradient(o.x,o.y,0,o.x,o.y,o.r*2.6);g.addColorStop(0,c);g.addColorStop(.35,c+'88');g.addColorStop(1,c+'00');ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,o.r*2.6,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(o.x,o.y,o.r*.45,0,7);ctx.fill()}}
+   st.objs=st.objs.filter(o=>o.k==='th'?o.x<W+20:o.y>-30);
+   for(const p of st.parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt*2;ctx.globalAlpha=Math.max(0,p.l);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,7);ctx.fill()}ctx.globalAlpha=1;
+   st.parts=st.parts.filter(p=>p.l>0);
+   if(now-st.msgT<1400){ctx.font='700 18px Unbounded,sans-serif';ctx.textAlign='center';ctx.fillStyle='#ffe9a8';ctx.fillText(st.msg,W/2,34);ctx.textAlign='left'}
+   const m=st.combo>=10?3:st.combo>=5?2:1;
+   $('#fft').innerHTML=`Лови: <b style="color:${COL[st.target]}">${NAME[st.target]}</b>`;$('#ffs').textContent=st.score;$('#fftime').textContent=Math.ceil(D-el2)+' с';$('#ffc').textContent=m>1?`серія ×${m}`:'';
+   raf=requestAnimationFrame(loop)};
+  raf=requestAnimationFrame(loop);
+ };
+ act(el,a=>{if(a==='home')return close();if(a==='go')return start()});
+ intro();
+}
+
+/* ---------- boot ---------- */
+const H=window.claude?.hot;
+H?.snapshot?.(()=>S);
+const boot=d=>{load(d);initMap();drawAll()};
+H?.ready?H.ready(boot):boot(H?.data??{});
+}
+</script>
+</body>
+</html>
